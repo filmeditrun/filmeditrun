@@ -872,6 +872,9 @@ type AboutPage implements Node & Document {
   heroGradientColor2: String
   heroOverlay: String
   heroOverlayAmount: Float
+  rotatingPrefix: String
+  rotatingWords: [String]
+  rotatingSuffix: String
   approachTag: String
   approachHeading: String!
   approachBody: String!
@@ -918,6 +921,9 @@ input AboutPageFilter {
   heroGradientColor2: StringFilter
   heroOverlay: StringFilter
   heroOverlayAmount: NumberFilter
+  rotatingPrefix: StringFilter
+  rotatingWords: StringFilter
+  rotatingSuffix: StringFilter
   approachTag: StringFilter
   approachHeading: StringFilter
   approachBody: StringFilter
@@ -1792,6 +1798,9 @@ input AboutPageMutation {
   heroGradientColor2: String
   heroOverlay: String
   heroOverlayAmount: Float
+  rotatingPrefix: String
+  rotatingWords: [String]
+  rotatingSuffix: String
   approachTag: String
   approachHeading: String
   approachBody: String

@@ -10,6 +10,16 @@
   "heroGradientDirection": "to bottom right",
   "heroGradientColor1": "#180d2b",
   "heroGradientColor2": "#09090c",
+  "rotatingPrefix": "ON-LOCATION & IN THE EDIT",
+  "rotatingWords": [
+    "Conference & event filming",
+    "Customer case study films",
+    "Corporate brand stories",
+    "Video podcast production",
+    "Motion design & animation",
+    "Creative post-production"
+  ],
+  "rotatingSuffix": "across Cambridge, London & the UK.",
   "approachTag": "OUR APPROACH",
   "approachHeading": "Calm leadership. *Direct collaboration.*",
   "approachBody": "With FilmEditRun, we listen to your brief, direct the narrative, and edit the story. Direct communication & honest guidance.",

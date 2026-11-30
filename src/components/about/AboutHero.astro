@@ -15,7 +15,19 @@ interface Props {
   heroFrostedGlass?: string;
   heroOverlay?: string;
   heroOverlayAmount?: number | string;
+  rotatingPrefix?: string;
+  rotatingWords?: string[];
+  rotatingSuffix?: string;
 }
+
+const defaultRotatingWords = [
+  "Conference & event filming",
+  "Customer case study films",
+  "Corporate brand stories",
+  "Video podcast production",
+  "Motion design & animation",
+  "Creative post-production",
+];
 
 const {
   tag,
@@ -30,6 +42,9 @@ const {
   heroFrostedGlass,
   heroOverlay,
   heroOverlayAmount,
+  rotatingPrefix = "ON-LOCATION & IN THE EDIT",
+  rotatingWords = defaultRotatingWords,
+  rotatingSuffix = "across Cambridge, London & the UK.",
 } = Astro.props;
 
 const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOverlayConfig(
@@ -43,9 +58,97 @@ const isRadial = heroGradientDirection === "radial";
 const gradientStyle = isRadial
   ? `background: radial-gradient(circle at center, ${heroGradientColor1} 0%, ${heroGradientColor2} 100%);`
   : `background: linear-gradient(${heroGradientDirection}, ${heroGradientColor1} 0%, ${heroGradientColor2} 100%);`;
+
+// Clean list of non-empty rotating phrases from TinaCMS
+const cleanWords = (rotatingWords || []).map((w) => w?.trim()).filter(Boolean);
+const hasRotator = cleanWords.length > 0;
+const canAnimate = cleanWords.length > 1;
+const reelItems = canAnimate ? [...cleanWords, cleanWords[0]] : cleanWords;
+const totalFrames = reelItems.length; // N + 1 when animating
+const cycleSeconds = Number((cleanWords.length * 2.6).toFixed(2));
+
+// Build clean, natural English sentence for screen readers & search crawlers
+const formatNaturalList = (items: string[]) => {
+  if (items.length === 0) return "";
+  if (items.length === 1) return items[0];
+  if (items.length === 2) return `${items[0]} and ${items[1].toLowerCase()}`;
+  const head = items.slice(0, -1).map((item, idx) => (idx === 0 ? item : item.toLowerCase()));
+  const tail = items[items.length - 1].toLowerCase();
+  return `${head.join(", ")}, and ${tail}`;
+};
+
+const semanticSummary = [
+  rotatingPrefix ? `${rotatingPrefix}:` : "",
+  formatNaturalList(cleanWords),
+  rotatingSuffix || "",
+]
+  .filter(Boolean)
+  .join(" ");
+
+// Generate dynamic pure-CSS keyframes for any number of TinaCMS items (0 bytes JS)
+const buildKeyframesCss = (prop: "translate" | "transform") => {
+  if (!canAnimate) return "";
+  const count = cleanWords.length;
+  const stepPct = 100 / count;
+  const holdOffset = stepPct * 0.78; // ~2.0s hold, ~0.57s smooth cinema-ease glide
+  const lines: string[] = [];
+
+  for (let i = 0; i < count; i++) {
+    const startPct = Number((i * stepPct).toFixed(3));
+    const holdPct = Number((i * stepPct + holdOffset).toFixed(3));
+    const yPct = Number((-(i * 100) / totalFrames).toFixed(4));
+    const rule = prop === "translate" ? `translate: 0 ${yPct}%;` : `transform: translateY(${yPct}%);`;
+    lines.push(`${startPct}%, ${holdPct}% { ${rule} }`);
+  }
+
+  const endYPct = Number((-(count * 100) / totalFrames).toFixed(4));
+  const endRule = prop === "translate" ? `translate: 0 ${endYPct}%;` : `transform: translateY(${endYPct}%);`;
+  lines.push(`100% { ${endRule} }`);
+  return lines.join("\n    ");
+};
+
+const keyframesModern = buildKeyframesCss("translate");
+const keyframesFallback = buildKeyframesCss("transform");
+const dynamicAnimationCss = canAnimate
+  ? `
+  @keyframes about-spec-reel {
+    ${keyframesModern}
+  }
+  @keyframes about-spec-reel-legacy {
+    ${keyframesFallback}
+  }
+  .about-reel-track {
+    translate: 0 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .about-reel-track {
+      animation: about-spec-reel ${cycleSeconds}s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    @supports not (translate: 0px) {
+      .about-reel-track {
+        animation-name: about-spec-reel-legacy;
+      }
+    }
+  }
+  .about-spec-bar:hover .about-reel-track,
+  .about-spec-bar:has(#about-reel-pause:checked) .about-reel-track {
+    animation-play-state: paused;
+  }
+  .about-spec-bar:has(#about-reel-pause:checked) .reel-icon-pause {
+    display: none;
+  }
+  .about-spec-bar:has(#about-reel-pause:checked) .reel-icon-play {
+    display: block;
+  }
+  .about-spec-bar:has(#about-reel-pause:focus-visible) .reel-pause-btn {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+`
+  : "";
 ---
 
-<header data-cinema-darkroom class="relative w-full pt-28 pb-14 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 sm:min-h-[600px] lg:min-h-[640px] flex flex-col justify-center overflow-hidden border-b border-white/10 select-none">
+<header data-cinema-darkroom class="relative w-full pt-28 sm:pt-36 lg:pt-40 sm:min-h-[620px] lg:min-h-[660px] flex flex-col justify-between overflow-hidden border-b border-white/10 select-none">
   <!-- Media Backdrop Layer (Video, Image, or Dual-Tone Gradient) -->
   <div class="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden bg-neutral-950">
     <!-- Master Eased Background Darkening (Controlled via Tina CMS) -->
@@ -94,11 +197,12 @@ const gradientStyle = isRadial
     )}
   </div>
 
-  <div class="relative z-20 max-w-6xl mx-auto px-6 w-full">
+  <!-- Main Hero Copy Container -->
+  <div class="relative z-20 max-w-6xl mx-auto px-6 w-full my-auto pb-12 sm:pb-20">
     <!-- Studio Category Eyebrow Badge -->
     <div class="mb-6">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-widest font-semibold backdrop-blur-md bg-amber-500/10 border border-amber-500/25 text-amber-400 shadow-sm shadow-amber-500/10 select-none">
-        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" aria-hidden="true"></span>
         <span>{tag || "STUDIO ETHOS"}</span>
       </div>
     </div>
@@ -121,14 +225,95 @@ const gradientStyle = isRadial
         class="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-8 sm:py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold text-sm sm:text-base transition-all shadow-xl shadow-amber-500/20 hover:scale-[1.02] text-center"
       >
         <span>Meet The Crew</span>
-        <span class="text-lg leading-none">&darr;</span>
+        <span class="text-lg leading-none" aria-hidden="true">&darr;</span>
       </a>
       <a
         href="/services"
-        class="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-8 sm:py-3.5 rounded-xl bg-white/5 border border-white/15 hover:border-amber-500/50 hover:bg-white/10 text-white font-medium text-sm sm:text-base transition-all shadow-lg text-center"
+        class="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-8 sm:py-3.5 rounded-xl bg-white/5 border border-white/15 hover:border-amber-500/50 hover:bg-white/10 text-white font-medium text-sm sm:text-base transition-all shadow-lg text-center keep-white"
       >
-        <span>Explore Services &rarr;</span>
+        <span>Explore Services <span aria-hidden="true">&rarr;</span></span>
       </a>
     </div>
   </div>
+
+  {/* Bottom Cinema Spec Bar: Zero-JS Rotating Discipline Reel */}
+  {hasRotator && (
+    <div class="about-spec-bar relative z-20 border-t border-white/10 bg-ink/75 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between gap-4">
+        <!-- Clean Semantic Sentence for Screen Readers & Search Crawlers -->
+        <p class="sr-only">{semanticSummary}</p>
+
+        <!-- Visual Film-Gate Rotating Strip (Hidden from AT to avoid duplicate/garbled reading) -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3.5 min-w-0 text-xs sm:text-sm" aria-hidden="true">
+          {rotatingPrefix && (
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-neutral-400 font-semibold">
+                {rotatingPrefix}
+              </span>
+              <span class="hidden sm:inline-block h-3.5 w-px bg-white/15"></span>
+            </div>
+          )}
+
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+            <!-- Fixed-Height 1.5em Film Gate Window with Zero-CLS Width Sizer -->
+            <span class="relative inline-block overflow-hidden h-[1.5em] leading-[1.5em] align-bottom">
+              {/* Zero-height width-reservation grid so container matches longest phrase (0 CLS) */}
+              <span class="grid h-0 overflow-hidden invisible pointer-events-none" aria-hidden="true">
+                {cleanWords.map((word) => (
+                  <span class="col-start-1 row-start-1 font-bold tracking-tight whitespace-nowrap pr-0.5">
+                    {word}
+                  </span>
+                ))}
+              </span>
+
+              {/* Animated Vertical Track (Natural height = totalFrames * 1.5em) */}
+              <span class="about-reel-track flex flex-col">
+                {reelItems.map((word) => (
+                  <span class="block h-[1.5em] leading-[1.5em] font-bold tracking-tight whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600">
+                    {word}
+                  </span>
+                ))}
+              </span>
+            </span>
+
+            {rotatingSuffix && (
+              <span class="text-neutral-300 font-light tracking-[-0.01em] keep-white">
+                {rotatingSuffix}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Accessible WCAG 2.2.2 Zero-JS Pause/Play Toggle (Minimum 28x28px target) */}
+        {canAnimate && (
+          <div class="shrink-0 flex items-center">
+            <input
+              type="checkbox"
+              id="about-reel-pause"
+              class="sr-only"
+              autocomplete="off"
+            />
+            <label
+              for="about-reel-pause"
+              class="reel-pause-btn min-h-[28px] min-w-[28px] px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/10 border border-white/10 hover:border-amber-500/40 text-neutral-400 hover:text-white flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <span class="sr-only">Pause rotating services animation</span>
+              {/* Pause Icon (Default) */}
+              <svg class="reel-icon-pause w-3 h-3 fill-current" viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="3" y="2.5" width="3.5" height="11" rx="1" />
+                <rect x="9.5" y="2.5" width="3.5" height="11" rx="1" />
+              </svg>
+              {/* Play Icon (Shown when paused) */}
+              <svg class="reel-icon-play hidden w-3 h-3 fill-current text-amber-400" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 2.5l9 5.5-9 5.5V2.5z" />
+              </svg>
+            </label>
+          </div>
+        )}
+      </div>
+    </div>
+  )}
 </header>
+
+{canAnimate && <style set:html={dynamicAnimationCss} />}

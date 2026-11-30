@@ -316,6 +316,9 @@ export const AboutPagePartsFragmentDoc = gql`
   heroGradientColor2
   heroOverlay
   heroOverlayAmount
+  rotatingPrefix
+  rotatingWords
+  rotatingSuffix
   approachTag
   approachHeading
   approachBody

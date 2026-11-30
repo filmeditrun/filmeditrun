@@ -2733,6 +2733,25 @@ export default defineConfig({
               defaultValue: 50,
             },
           },
+          {
+            type: "string",
+            name: "rotatingPrefix",
+            label: "Hero Spec Bar: Prefix Label",
+            description: "Optional eyebrow prefix before the rotating words (e.g. ON-LOCATION & IN THE EDIT)",
+          },
+          {
+            type: "string",
+            name: "rotatingWords",
+            label: "Hero Spec Bar: Rotating Disciplines",
+            description: "List of service phrases that cycle smoothly in the bottom hero spec bar.",
+            list: true,
+          },
+          {
+            type: "string",
+            name: "rotatingSuffix",
+            label: "Hero Spec Bar: Ending Location Text",
+            description: "Static trailing text after the rotating discipline (e.g. across Cambridge, London & the UK.)",
+          },
           // ─── 📄 SECTION 3: OVERVIEW & APPROACH ──────────────────────────
           {
             type: "string",

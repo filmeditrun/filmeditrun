@@ -1207,6 +1207,9 @@ export type AboutPage = Node & Document & {
   heroGradientColor2?: Maybe<Scalars['String']['output']>;
   heroOverlay?: Maybe<Scalars['String']['output']>;
   heroOverlayAmount?: Maybe<Scalars['Float']['output']>;
+  rotatingPrefix?: Maybe<Scalars['String']['output']>;
+  rotatingWords?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
+  rotatingSuffix?: Maybe<Scalars['String']['output']>;
   approachTag?: Maybe<Scalars['String']['output']>;
   approachHeading: Scalars['String']['output'];
   approachBody: Scalars['String']['output'];
@@ -1253,6 +1256,9 @@ export type AboutPageFilter = {
   heroGradientColor2?: InputMaybe<StringFilter>;
   heroOverlay?: InputMaybe<StringFilter>;
   heroOverlayAmount?: InputMaybe<NumberFilter>;
+  rotatingPrefix?: InputMaybe<StringFilter>;
+  rotatingWords?: InputMaybe<StringFilter>;
+  rotatingSuffix?: InputMaybe<StringFilter>;
   approachTag?: InputMaybe<StringFilter>;
   approachHeading?: InputMaybe<StringFilter>;
   approachBody?: InputMaybe<StringFilter>;
@@ -2381,6 +2387,9 @@ export type AboutPageMutation = {
   heroGradientColor2?: InputMaybe<Scalars['String']['input']>;
   heroOverlay?: InputMaybe<Scalars['String']['input']>;
   heroOverlayAmount?: InputMaybe<Scalars['Float']['input']>;
+  rotatingPrefix?: InputMaybe<Scalars['String']['input']>;
+  rotatingWords?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  rotatingSuffix?: InputMaybe<Scalars['String']['input']>;
   approachTag?: InputMaybe<Scalars['String']['input']>;
   approachHeading?: InputMaybe<Scalars['String']['input']>;
   approachBody?: InputMaybe<Scalars['String']['input']>;
@@ -2918,6 +2927,9 @@ export type AboutPageFilter = {
   heroGradientColor2?: StringFilter | null | undefined;
   heroOverlay?: StringFilter | null | undefined;
   heroOverlayAmount?: NumberFilter | null | undefined;
+  rotatingPrefix?: StringFilter | null | undefined;
+  rotatingWords?: StringFilter | null | undefined;
+  rotatingSuffix?: StringFilter | null | undefined;
   approachTag?: StringFilter | null | undefined;
   approachHeading?: StringFilter | null | undefined;
   approachBody?: StringFilter | null | undefined;
@@ -3133,7 +3145,7 @@ export type ServicePartsFragment = { __typename: 'Service', order: string, title
 
 export type WorkPagePartsFragment = { __typename: 'WorkPage', seoTitle: string, seoDescription: string, headerTag: string, heading: string, description: string, heroVideoPath: string | null, heroPosterPath: string | null, heroOverlay: string | null, heroOverlayAmount: number | null, videoButtonLabel: string, scrollIndicatorText: string, showArchive: boolean | null, archiveTag: string, archiveHeading: string, filterAllLabel: string, closeModalLabel: string, projects: Array<{ __typename: 'WorkPageProjects', title: string, client: string, category: string, thumbnail: string, videoUrl: string } | null> | null };
 
-export type AboutPagePartsFragment = { __typename: 'AboutPage', seoTitle: string, seoDescription: string, headline: string, manifestoLead: string, heroBackgroundType: string | null, heroVideoPath: string | null, heroImagePath: string | null, heroGradientDirection: string | null, heroGradientColor1: string | null, heroGradientColor2: string | null, heroOverlay: string | null, heroOverlayAmount: number | null, approachTag: string | null, approachHeading: string, approachBody: string, approachPrimaryLinkLabel: string | null, approachPrimaryLinkHref: string | null, approachSecondaryLinkLabel: string | null, approachSecondaryLinkHref: string | null, timelineHeading: string, timelineTag: string | null, timelineDescription: string | null, ctaTag: string | null, ctaHeading: string, ctaText: string, ctaButtonLabel: string, ctaButtonLink: string, ctaSecondaryButtonLabel: string | null, ctaSecondaryButtonLink: string | null, ctaTrustSignals: Array<string | null> | null, milestones: Array<{ __typename: 'AboutPageMilestones', year: string, title: string, description: string, draftLabel: string | null, takeNumber: string | null, badge: string | null } | null> | null };
+export type AboutPagePartsFragment = { __typename: 'AboutPage', seoTitle: string, seoDescription: string, headline: string, manifestoLead: string, heroBackgroundType: string | null, heroVideoPath: string | null, heroImagePath: string | null, heroGradientDirection: string | null, heroGradientColor1: string | null, heroGradientColor2: string | null, heroOverlay: string | null, heroOverlayAmount: number | null, rotatingPrefix: string | null, rotatingWords: Array<string | null> | null, rotatingSuffix: string | null, approachTag: string | null, approachHeading: string, approachBody: string, approachPrimaryLinkLabel: string | null, approachPrimaryLinkHref: string | null, approachSecondaryLinkLabel: string | null, approachSecondaryLinkHref: string | null, timelineHeading: string, timelineTag: string | null, timelineDescription: string | null, ctaTag: string | null, ctaHeading: string, ctaText: string, ctaButtonLabel: string, ctaButtonLink: string, ctaSecondaryButtonLabel: string | null, ctaSecondaryButtonLink: string | null, ctaTrustSignals: Array<string | null> | null, milestones: Array<{ __typename: 'AboutPageMilestones', year: string, title: string, description: string, draftLabel: string | null, takeNumber: string | null, badge: string | null } | null> | null };
 
 export type AboutSliderPartsFragment = { __typename: 'AboutSlider', heading: string, tag: string | null, description: string | null, slides: Array<{ __typename: 'AboutSliderSlides', name: string, badge: string | null, avatar: string | null, videoLoop: string | null } | null> | null };
 
@@ -3306,7 +3318,7 @@ export type AboutPageQueryVariables = Exact<{
 }>;
 
 
-export type AboutPageQuery = { aboutPage: { __typename: 'AboutPage', id: string, seoTitle: string, seoDescription: string, headline: string, manifestoLead: string, heroBackgroundType: string | null, heroVideoPath: string | null, heroImagePath: string | null, heroGradientDirection: string | null, heroGradientColor1: string | null, heroGradientColor2: string | null, heroOverlay: string | null, heroOverlayAmount: number | null, approachTag: string | null, approachHeading: string, approachBody: string, approachPrimaryLinkLabel: string | null, approachPrimaryLinkHref: string | null, approachSecondaryLinkLabel: string | null, approachSecondaryLinkHref: string | null, timelineHeading: string, timelineTag: string | null, timelineDescription: string | null, ctaTag: string | null, ctaHeading: string, ctaText: string, ctaButtonLabel: string, ctaButtonLink: string, ctaSecondaryButtonLabel: string | null, ctaSecondaryButtonLink: string | null, ctaTrustSignals: Array<string | null> | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, milestones: Array<{ __typename: 'AboutPageMilestones', year: string, title: string, description: string, draftLabel: string | null, takeNumber: string | null, badge: string | null } | null> | null } };
+export type AboutPageQuery = { aboutPage: { __typename: 'AboutPage', id: string, seoTitle: string, seoDescription: string, headline: string, manifestoLead: string, heroBackgroundType: string | null, heroVideoPath: string | null, heroImagePath: string | null, heroGradientDirection: string | null, heroGradientColor1: string | null, heroGradientColor2: string | null, heroOverlay: string | null, heroOverlayAmount: number | null, rotatingPrefix: string | null, rotatingWords: Array<string | null> | null, rotatingSuffix: string | null, approachTag: string | null, approachHeading: string, approachBody: string, approachPrimaryLinkLabel: string | null, approachPrimaryLinkHref: string | null, approachSecondaryLinkLabel: string | null, approachSecondaryLinkHref: string | null, timelineHeading: string, timelineTag: string | null, timelineDescription: string | null, ctaTag: string | null, ctaHeading: string, ctaText: string, ctaButtonLabel: string, ctaButtonLink: string, ctaSecondaryButtonLabel: string | null, ctaSecondaryButtonLink: string | null, ctaTrustSignals: Array<string | null> | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, milestones: Array<{ __typename: 'AboutPageMilestones', year: string, title: string, description: string, draftLabel: string | null, takeNumber: string | null, badge: string | null } | null> | null } };
 
 export type AboutPageConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -3318,7 +3330,7 @@ export type AboutPageConnectionQueryVariables = Exact<{
 }>;
 
 
-export type AboutPageConnectionQuery = { aboutPageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'AboutPage', id: string, seoTitle: string, seoDescription: string, headline: string, manifestoLead: string, heroBackgroundType: string | null, heroVideoPath: string | null, heroImagePath: string | null, heroGradientDirection: string | null, heroGradientColor1: string | null, heroGradientColor2: string | null, heroOverlay: string | null, heroOverlayAmount: number | null, approachTag: string | null, approachHeading: string, approachBody: string, approachPrimaryLinkLabel: string | null, approachPrimaryLinkHref: string | null, approachSecondaryLinkLabel: string | null, approachSecondaryLinkHref: string | null, timelineHeading: string, timelineTag: string | null, timelineDescription: string | null, ctaTag: string | null, ctaHeading: string, ctaText: string, ctaButtonLabel: string, ctaButtonLink: string, ctaSecondaryButtonLabel: string | null, ctaSecondaryButtonLink: string | null, ctaTrustSignals: Array<string | null> | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, milestones: Array<{ __typename: 'AboutPageMilestones', year: string, title: string, description: string, draftLabel: string | null, takeNumber: string | null, badge: string | null } | null> | null } | null } | null> | null } };
+export type AboutPageConnectionQuery = { aboutPageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'AboutPage', id: string, seoTitle: string, seoDescription: string, headline: string, manifestoLead: string, heroBackgroundType: string | null, heroVideoPath: string | null, heroImagePath: string | null, heroGradientDirection: string | null, heroGradientColor1: string | null, heroGradientColor2: string | null, heroOverlay: string | null, heroOverlayAmount: number | null, rotatingPrefix: string | null, rotatingWords: Array<string | null> | null, rotatingSuffix: string | null, approachTag: string | null, approachHeading: string, approachBody: string, approachPrimaryLinkLabel: string | null, approachPrimaryLinkHref: string | null, approachSecondaryLinkLabel: string | null, approachSecondaryLinkHref: string | null, timelineHeading: string, timelineTag: string | null, timelineDescription: string | null, ctaTag: string | null, ctaHeading: string, ctaText: string, ctaButtonLabel: string, ctaButtonLink: string, ctaSecondaryButtonLabel: string | null, ctaSecondaryButtonLink: string | null, ctaTrustSignals: Array<string | null> | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, milestones: Array<{ __typename: 'AboutPageMilestones', year: string, title: string, description: string, draftLabel: string | null, takeNumber: string | null, badge: string | null } | null> | null } | null } | null> | null } };
 
 export type AboutSliderQueryVariables = Exact<{
   relativePath: string;
@@ -3764,6 +3776,9 @@ export const AboutPagePartsFragmentDoc = gql`
   heroGradientColor2
   heroOverlay
   heroOverlayAmount
+  rotatingPrefix
+  rotatingWords
+  rotatingSuffix
   approachTag
   approachHeading
   approachBody
