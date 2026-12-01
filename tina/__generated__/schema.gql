@@ -714,12 +714,16 @@ type Service implements Node & Document {
   seoTitle: String!
   seoDescription: String!
   cardDisplayAs: String
+  cardGradientColor1: String
+  cardGradientColor2: String
   cardImage: String
   cardVideoPath: String
   heroTag: String!
   heroHeading: String!
   heroLead: String!
   heroDisplayAs: String
+  heroGradientColor1: String
+  heroGradientColor2: String
   heroVideoPath: String
   heroImage: String
   heroOverlay: String
@@ -750,12 +754,16 @@ input ServiceFilter {
   seoTitle: StringFilter
   seoDescription: StringFilter
   cardDisplayAs: StringFilter
+  cardGradientColor1: StringFilter
+  cardGradientColor2: StringFilter
   cardImage: ImageFilter
   cardVideoPath: StringFilter
   heroTag: StringFilter
   heroHeading: StringFilter
   heroLead: StringFilter
   heroDisplayAs: StringFilter
+  heroGradientColor1: StringFilter
+  heroGradientColor2: StringFilter
   heroVideoPath: StringFilter
   heroImage: ImageFilter
   heroOverlay: StringFilter
@@ -1729,12 +1737,16 @@ input ServiceMutation {
   seoTitle: String
   seoDescription: String
   cardDisplayAs: String
+  cardGradientColor1: String
+  cardGradientColor2: String
   cardImage: String
   cardVideoPath: String
   heroTag: String
   heroHeading: String
   heroLead: String
   heroDisplayAs: String
+  heroGradientColor1: String
+  heroGradientColor2: String
   heroVideoPath: String
   heroImage: String
   heroOverlay: String

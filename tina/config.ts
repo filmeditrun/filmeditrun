@@ -1976,10 +1976,11 @@ export default defineConfig({
             type: "string",
             name: "displayAs",
             label: "Hero Background Media Type",
-            description: "Choose whether the Services Hero displays a photograph, video, duo-tone gradient, or solid color",
+            description: "Choose whether the Services Hero displays a photograph, video, Tech Grid, duo-tone gradient, or solid color",
             options: [
               { label: "Static Photograph / Image", value: "image" },
               { label: "Video Loop", value: "local-video" },
+              { label: "Tech Grid (Blueprint Grid & Colour Wash)", value: "tech-grid" },
               { label: "Duo-Tone Gradient Background", value: "gradient" },
               { label: "Solid Background Color", value: "solid" },
               { label: "Solid Background (No Media)", value: "none" },
@@ -2223,10 +2224,28 @@ export default defineConfig({
             label: "Card Media Type",
             description: "Choose how this card displays in the 6-service grid on /services and homepage",
             options: [
-              { label: "Studio Spotlight (Signature Dark Obsidian Stage)", value: "gradient" },
+              { label: "Tech Grid (Blueprint Grid & Colour Wash)", value: "gradient" },
               { label: "Static Photograph / Image", value: "image" },
               { label: "Video Loop", value: "video" },
             ],
+          },
+          {
+            type: "string",
+            name: "cardGradientColor1",
+            label: "Card Tech Grid Colour",
+            description: "Colour wash behind the 24px blueprint grid when Tech Grid is selected (default: #253b6e)",
+            ui: {
+              component: "color",
+            },
+          },
+          {
+            type: "string",
+            name: "cardGradientColor2",
+            label: "Card Top Edge Colour",
+            description: "Optional custom top rim edge colour (leave blank to use signature yellow #e8c547)",
+            ui: {
+              component: "color",
+            },
           },
           {
             type: "image",
@@ -2277,7 +2296,26 @@ export default defineConfig({
             options: [
               { label: "Video Loop", value: "video" },
               { label: "Static Photograph / Image", value: "image" },
+              { label: "Tech Grid (Blueprint Grid & Colour Wash)", value: "tech-grid" },
             ],
+          },
+          {
+            type: "string",
+            name: "heroGradientColor1",
+            label: "🎬 Hero Tech Grid Colour (When Tech Grid selected)",
+            description: "Colour wash behind the 24px blueprint grid in the Hero banner (default: #253b6e)",
+            ui: {
+              component: "color",
+            },
+          },
+          {
+            type: "string",
+            name: "heroGradientColor2",
+            label: "🎬 Hero Top Edge Colour (Optional)",
+            description: "Optional custom top rim edge colour for the Hero banner (default: #e8c547)",
+            ui: {
+              component: "color",
+            },
           },
           {
             type: "string",

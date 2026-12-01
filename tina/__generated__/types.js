@@ -248,12 +248,16 @@ export const ServicePartsFragmentDoc = gql`
   seoTitle
   seoDescription
   cardDisplayAs
+  cardGradientColor1
+  cardGradientColor2
   cardImage
   cardVideoPath
   heroTag
   heroHeading
   heroLead
   heroDisplayAs
+  heroGradientColor1
+  heroGradientColor2
   heroVideoPath
   heroImage
   heroOverlay

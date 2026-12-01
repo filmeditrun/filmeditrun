@@ -153,6 +153,7 @@ const defaultWatermarks = [
 const heroMode = service.heroDisplayAs || service.displayAs || "video";
 const isVideo = heroMode === "video" || heroMode === "local-video" || heroMode === "link-video";
 const isImage = heroMode === "image";
+const isTechGrid = heroMode === "tech-grid";
 const isGradient = heroMode === "gradient";
 const isSolid = heroMode === "solid";
 
@@ -166,6 +167,15 @@ const isRadial = heroGradDir === "radial";
 const gradientStyle = isRadial
   ? `background: radial-gradient(circle at center, ${heroGrad1} 0%, ${heroGrad2} 100%);`
   : `background: linear-gradient(${heroGradDir}, ${heroGrad1} 0%, ${heroGrad2} 100%);`;
+
+const heroTechTint = service.heroGradientColor1?.trim() || "";
+const heroTechEdge = service.heroGradientColor2?.trim() || "";
+const heroTechVars = [
+  heroTechTint ? `--tg-custom-tint: ${heroTechTint};` : "",
+  heroTechEdge ? `--tg-custom-edge: ${heroTechEdge};` : "",
+]
+  .filter(Boolean)
+  .join(" ");
 
 // Calculate relative perceptual luminance (ITU-R BT.709) to ensure perfect contrast across all color grades
 function isColorLight(hexOrRgb?: string): boolean {
@@ -228,11 +238,11 @@ const breakdownImage = service.breakdownImage || (service as any).imagePath || s
       ]}
     >
       
-      <!-- Video / Photo / Gradient / Solid Media Backdrop Layer -->
-      <div class:list={["absolute inset-0 z-0 pointer-events-none overflow-hidden", isHeroLight ? "bg-white" : "bg-[#0c0c11]"]}>
+      <!-- Video / Photo / Tech Grid / Gradient / Solid Media Backdrop Layer -->
+      <div class:list={["absolute inset-0 z-0 pointer-events-none overflow-hidden", isHeroLight ? "bg-white" : isTechGrid ? "bg-black" : "bg-[#0c0c11]"]}>
         {isHeroLight ? (
           <div class="absolute inset-0 bg-gradient-to-b from-white/30 via-white/10 to-white/60 z-10 pointer-events-none" aria-hidden="true"></div>
-        ) : isHeroOverlayVisible ? (
+        ) : isHeroOverlayVisible && !isTechGrid ? (
           <div class="absolute inset-0 z-10 pointer-events-none transition-opacity duration-300" style={heroOverlayStyle} aria-hidden="true"></div>
         ) : null}
 
@@ -261,6 +271,15 @@ const breakdownImage = service.breakdownImage || (service as any).imagePath || s
             decoding="async"
             class="absolute inset-0 w-full h-full object-cover opacity-85 sm:opacity-90 z-0"
           />
+        )}
+
+        {/* Tech Grid Background */}
+        {isTechGrid && (
+          <div class="absolute inset-0 w-full h-full z-0" style={heroTechVars || undefined} aria-hidden="true">
+            <div class="absolute inset-0 w-full h-full tech-grid-surface" />
+            <div class="absolute top-20 inset-x-0 h-[2px] tech-grid-edge opacity-90 z-20" />
+            <div class="absolute top-20 inset-x-0 h-5 tech-grid-edge-glow z-20" />
+          </div>
         )}
 
         {/* Dual-Tone Gradient Background */}

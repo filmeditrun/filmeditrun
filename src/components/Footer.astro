@@ -77,12 +77,18 @@ const navigationLinks = footer.studioLinks && footer.studioLinks.length > 0
       
       <!-- Brand Logo & Scope Statement -->
       <div class="space-y-3 max-w-xl">
-        <a href="/" class="block group">
+        <a href="/" class="inline-flex flex-col w-fit group">
           {siteConfig.useImageLogo ? (
             <img src={siteConfig.logoImagePath} alt={siteConfig.siteName} loading="lazy" decoding="async" class="h-7 w-auto object-contain" />
           ) : (
-            <span class="text-2xl sm:text-3xl font-black tracking-tight text-white font-sans group-hover:text-amber-400 transition-colors">
-              {siteConfig.logoText}
+            <span class="inline-flex flex-col">
+              <span class="text-2xl sm:text-3xl font-black tracking-tight text-white font-sans leading-none group-hover:text-amber-400 transition-colors">
+                {siteConfig.logoText}
+              </span>
+              <span class="mt-1.5 flex w-full items-center gap-[3.2%] px-[1%]" aria-hidden="true">
+                <span class="brand-splice-bar h-[3.5px] sm:h-[4px] w-[67%] rounded-full bg-amber-500 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 transition-opacity group-hover:opacity-90"></span>
+                <span class="brand-splice-bar h-[3.5px] sm:h-[4px] flex-1 rounded-full bg-[var(--color-accent)] transition-opacity group-hover:opacity-90"></span>
+              </span>
             </span>
           )}
         </a>
