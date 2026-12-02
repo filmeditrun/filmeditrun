@@ -10,9 +10,10 @@
     "Draft & AI Briefs Welcome",
     "Cambridge & London Hubs"
   ],
-  "displayAs": "gradient",
+  "displayAs": "image",
   "localVideoPath": "/showreel.mp4",
-  "imagePath": "/og-image.jpg",
+  "imagePath": "/Wires.webp",
+  "heroOverlayAmount": 5,
   "heroSolidColor": "#09090c",
   "heroGradientDirection": "to bottom right",
   "heroGradientColor1": "#180d2b",
