@@ -514,6 +514,17 @@ body::before {
   background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px, 100% 100% !important;
 }
 
+/* High-Key Light: Section-level grid backdrops blend cleanly with the white studio canvas */
+:is(html[data-theme="high-key"], html:has(#theme-choice-high-key:checked)) section > .tech-grid-surface {
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18) 1px, transparent 1px),
+    radial-gradient(ellipse 82% 74% at 50% 44%, rgba(225, 29, 72, 0.06) 0%, rgba(15, 23, 42, 0.03) 55%, transparent 100%) !important;
+  background-size: 24px 24px, 24px 24px, 100% 100% !important;
+  box-shadow: none !important;
+}
+
 @media (forced-colors: active) {
   .tech-grid-edge {
     background-image: none;

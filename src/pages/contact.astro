@@ -230,15 +230,6 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
 
     <!-- Main Banner Content (Centered Optical Alignment) -->
     <div class="relative z-20 max-w-4xl mx-auto px-6 text-center">
-      
-      <!-- Live Help Desk Status Eyebrow Badge -->
-      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-mono tracking-wide text-emerald-400 mb-6 backdrop-blur-md shadow-sm shadow-emerald-500/10 select-none">
-        <span class="relative flex h-2 w-2 shrink-0">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-        </span>
-        <span class="font-medium">{headerTag || "Live Help Desk: Enquiries Reviewed Within 2 Hours"}</span>
-      </div>
 
       <!-- Large Title with Asterisk Gradient Support -->
       <h1 
@@ -246,13 +237,8 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
         set:html={parseHeading(heading)}
       />
 
-      <!-- Hero Lead Hook / Value Proposition -->
-      <p class="text-base sm:text-lg lg:text-xl text-neutral-300 font-normal leading-relaxed tracking-[-0.01em] max-w-2xl mx-auto mb-8">
-        {description}
-      </p>
-
       <!-- Primary Action -->
-      <div class="flex justify-center mb-8">
+      <div class="flex justify-center">
         <a
           href="#brief-form"
           class="inline-flex items-center justify-center bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold px-6 py-3 sm:px-8 sm:py-3.5 rounded-xl text-sm sm:text-base transition-all shadow-xl shadow-amber-500/20 hover:scale-[1.02] text-center"
@@ -261,21 +247,31 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
         </a>
       </div>
 
-      <!-- Trust Reassurance Badges -->
-      {trustSignals && trustSignals.length > 0 && (
-        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 text-xs font-mono text-neutral-400">
-          {trustSignals.map((signal: string) => (
-            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-neutral-300">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-              {signal}
-            </span>
-          ))}
-        </div>
-      )}
-
     </div>
 
   </header>
+
+  <!-- Trust Strip Between Hero & Contact Form -->
+  {trustSignals && trustSignals.length > 0 && (
+    <div data-cinema-darkroom="true" class="relative z-20 border-t border-white/10 bg-ink/70 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-6 py-2.5 flex items-center gap-4 sm:gap-6 text-[11px] font-mono uppercase tracking-wider text-neutral-400 overflow-hidden">
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="text-amber-500 font-bold normal-case tracking-normal font-sans text-xs sm:text-sm">FilmEditRun</span>
+          <span class="h-3 w-px bg-white/20" aria-hidden="true"></span>
+        </div>
+        <div class="relative flex-1 overflow-x-auto no-scrollbar py-0.5 px-1 -mx-1 [mask-image:linear-gradient(to_right,black_85%,transparent)] md:[mask-image:none]">
+          <ul class="flex items-center justify-start lg:justify-between gap-x-5 lg:gap-x-6 whitespace-nowrap">
+            {trustSignals.map((signal: string) => (
+              <li class="shrink-0 inline-flex items-center gap-2 text-white/80">
+                <span class="h-1 w-1 rounded-full bg-amber-500 shrink-0" aria-hidden="true"></span>
+                <span>{signal}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  )}
 
   <!-- ============================================================== -->
   <!-- 2. INTERACTIVE BRIEF FORM (Pitch Obsidian Studio Stage)        -->

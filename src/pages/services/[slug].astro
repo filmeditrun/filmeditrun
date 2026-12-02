@@ -435,7 +435,14 @@ const breakdownImage = service.breakdownImage || (service as any).imagePath || s
     <!-- ============================================================== -->
     <!-- 4. OTHER SERVICES NAVIGATION                                   -->
     <!-- ============================================================== -->
-    <section class="max-w-6xl mx-auto px-6 pt-20 sm:pt-24 mb-24">
+    <section class="relative overflow-hidden pt-20 sm:pt-24 pb-24">
+      <!-- Subtle Tech Grid Backdrop Behind Additional Services -->
+      <div
+        class="absolute inset-0 tech-grid-surface opacity-70 pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_85%)]"
+        aria-hidden="true"
+      />
+
+      <div class="relative z-10 max-w-6xl mx-auto px-6">
       <div class="flex items-center justify-between mb-8">
         <div class="flex items-center gap-2">
           <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
@@ -449,7 +456,7 @@ const breakdownImage = service.breakdownImage || (service as any).imagePath || s
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {otherServices.map((other) => (
           <a
-            href={other.link}
+            href={other.link || `/services/${other.slug}`}
             class="group relative flex items-start justify-between gap-3 p-5 rounded-xl border border-line bg-neutral-900/40 hover:bg-neutral-900/80 hover:border-amber-500/50 transition-all duration-300 shadow-md hover:-translate-y-1 h-full"
           >
             <h4 class="text-sm font-bold text-white group-hover:text-amber-400 transition-colors leading-snug">
@@ -460,6 +467,7 @@ const breakdownImage = service.breakdownImage || (service as any).imagePath || s
             </span>
           </a>
         ))}
+      </div>
       </div>
     </section>
 

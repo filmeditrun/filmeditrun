@@ -25,10 +25,17 @@ const {
 } = Astro.props;
 ---
 
-<section class="max-w-7xl mx-auto px-6 py-16 sm:py-24 border-t border-line" id="timeline-section">
+<section class="relative overflow-hidden py-16 sm:py-24 border-t border-line" id="timeline-section">
+  <!-- Subtle Tech Grid Backdrop Behind Timeline -->
+  <div
+    class="absolute inset-0 tech-grid-surface opacity-70 pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_85%)]"
+    aria-hidden="true"
+  />
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6">
   
   <!-- Centered Section Header -->
-  <div class="mb-12 sm:mb-16 border-b border-line pb-8 text-center max-w-3xl mx-auto">
+  <div class="mb-12 sm:mb-16 text-center max-w-3xl mx-auto">
     {timelineTag && (
       <div class="inline-flex items-center gap-2 mb-3">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
@@ -85,6 +92,7 @@ const {
       ))}
     </div>
 
+  </div>
   </div>
 </section>
 
