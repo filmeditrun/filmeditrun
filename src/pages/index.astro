@@ -32,6 +32,22 @@ const services = Object.values(serviceFiles)
     href: s.link || `/services/${s.slug}`,
   }));
 
+// Map Homepage Hero discipline strip labels to their matching /services/[slug] pages
+const resolveExpertiseHref = (label: string, idx: number): string => {
+  const norm = label.toLowerCase();
+  const matched = services.find((s) => {
+    const haystack = `${s.title} ${s.tag} ${s.slug || ""}`.toLowerCase();
+    if (norm.includes("conference") || norm.includes("event")) return haystack.includes("conference");
+    if (norm.includes("case stud") || norm.includes("testimonial")) return haystack.includes("case-study") || haystack.includes("case stud");
+    if (norm.includes("brand")) return haystack.includes("corporate-brand") || haystack.includes("brand");
+    if (norm.includes("podcast")) return haystack.includes("podcast");
+    if (norm.includes("motion") || norm.includes("animation")) return haystack.includes("animation") || haystack.includes("motion");
+    if (norm.includes("post") || norm.includes("edit")) return haystack.includes("post-production");
+    return haystack.includes(norm);
+  });
+  return matched?.href || services[idx]?.href || "/services";
+};
+
 // 2. Four-stage collaborative process steps for homepage (executive overview)
 const homeProcessSteps = [
   {
@@ -162,7 +178,7 @@ const scaleFraming = (home as any).scaleFraming || "natural";
 
     <!-- Cinematic Frame Spec Strip -->
     <div class="relative z-20 border-t border-white/10 bg-ink/70 backdrop-blur-md">
-      <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center gap-4 sm:gap-6 text-[11px] font-mono uppercase tracking-wider text-neutral-400 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 py-2 flex items-center gap-4 sm:gap-6 text-[11px] font-mono uppercase tracking-wider text-neutral-400 overflow-hidden">
         <!-- Static Brand Anchor & Divider -->
         <div class="flex items-center gap-3 shrink-0">
           <span class="text-amber-500 font-bold normal-case tracking-normal font-sans text-xs sm:text-sm">{home.brandName}</span>
@@ -170,16 +186,24 @@ const scaleFraming = (home as any).scaleFraming || "natural";
         </div>
 
         <!-- Single-Line Discipline Strip (Desktop: full row; Mobile: smooth horizontal swipe with edge fade) -->
-        <div class="relative flex-1 overflow-x-auto no-scrollbar [mask-image:linear-gradient(to_right,black_85%,transparent)] md:[mask-image:none]">
+        <nav
+          aria-label="Core disciplines"
+          class="relative flex-1 overflow-x-auto no-scrollbar py-0.5 px-1 -mx-1 [mask-image:linear-gradient(to_right,black_85%,transparent)] md:[mask-image:none]"
+        >
           <ul class="flex items-center justify-start lg:justify-between gap-x-5 lg:gap-x-6 whitespace-nowrap">
-            {home.expertiseList.map((item) => (
-              <li class="flex items-center gap-2 shrink-0">
-                <span class="h-1 w-1 rounded-full bg-amber-500"></span>
-                <span class="text-neutral-300 hover:text-white transition-colors">{item}</span>
+            {home.expertiseList.map((item, idx) => (
+              <li class="shrink-0">
+                <a
+                  href={resolveExpertiseHref(item, idx)}
+                  class="group/spec inline-flex min-h-7 items-center gap-2 rounded-sm py-1.5 px-1 -mx-1 text-white/80 hover:text-amber-300 focus-visible:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-amber-400 transition-colors"
+                >
+                  <span class="h-1 w-1 rounded-full bg-amber-500 transition-transform duration-200 group-hover/spec:scale-125 shrink-0" aria-hidden="true"></span>
+                  <span>{item}</span>
+                </a>
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
       </div>
     </div>
   </header>
