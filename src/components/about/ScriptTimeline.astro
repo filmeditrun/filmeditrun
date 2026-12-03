@@ -38,13 +38,12 @@ const {
   <div class="mb-12 sm:mb-16 text-center max-w-3xl mx-auto">
     {timelineTag && (
       <div class="inline-flex items-center gap-2 mb-3">
-        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
         <span class="text-xs uppercase tracking-widest text-amber-500 font-mono font-semibold">
           {timelineTag}
         </span>
       </div>
     )}
-    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight" set:html={parseHeading(timelineHeading)} />
+    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight" set:html={parseHeading(timelineHeading)} />
     {timelineDescription && (
       <p class="text-neutral-400 text-sm sm:text-base max-w-2xl mt-3 font-light leading-relaxed mx-auto">
         {timelineDescription}

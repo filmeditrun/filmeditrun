@@ -10,28 +10,28 @@
   "cardVideoPath": "/showreel.mp4",
   "heroTag": "Customer Case Studies",
   "heroHeading": "Film the partnership. \nDeliver the *proof.*",
-  "heroLead": "Great partnerships speak for themselves. We film your clients in their workplace, capturing authentic voices while keeping their story in sync with your core messaging, translating real-world experience into your narrative.",
+  "heroLead": "We film your clients on location, capturing authentic voices that stay aligned with your core messaging.",
   "heroDisplayAs": "video",
   "heroImage": "/work/onlocation.webp",
   "heroVideoPath": "/showreel.mp4",
   "breakdownHeading": "Putting *partners at ease.*",
-  "breakdownBody": "Great interviews happen when people feel comfortable. We keep our direction calm and supportive, whether having a relaxed discussion or using a prompter for scripted talking points. Your partners look composed and speak with natural confidence.",
+  "breakdownBody": "Calm, supportive direction, whether conversational or prompted, so your partners feel comfortable and speak with natural confidence.",
   "breakdownImage": "/work/onlocation.webp",
   "deliverables": [
     {
       "tag": "Hero Narrative",
       "title": "The Core Customer Film (2–3 Mins)",
-      "description": "A cinematic documentary tracing the real-world challenge, technical deployment, and measurable results. We blend relaxed, conversational interviews with dynamic B-roll of your product, team, and customer facility in daily operation."
+      "description": "Conversational interviews and workplace B-roll tracing the real-world challenge, deployment, and measurable results."
     },
     {
       "tag": "Sales & Social",
       "title": "Challenge-Specific Cutdowns (30–60s)",
-      "description": "Focused 30-to-60 second excerpts delivered in vertical (9:16) and widescreen formats with styled captions. Each clip isolates a single hurdle or commercial win, tailored for LinkedIn feeds and direct sales outreach."
+      "description": "Focused vertical (9:16) and widescreen clips with captions, tailored for LinkedIn and sales outreach."
     },
     {
       "tag": "Marketing Assets",
       "title": "Production Stills & Verified Transcripts",
-      "description": "High-resolution photography of your partner in their workspace, delivered alongside timecoded transcripts and approved pull-quotes—giving your marketing team the exact collateral needed for written case studies, proposals, and press releases."
+      "description": "High-resolution workspace photography, timecoded transcripts, and approved pull-quotes for written case studies."
     }
   ],
   "ctaHeading": "Ready to document the *partnership?*",

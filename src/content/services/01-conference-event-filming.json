@@ -11,31 +11,31 @@
   "cardVideoPath": "/showreel.mp4",
   "heroTag": "Conference & Event Filming",
   "heroHeading": "Capture the keynote. \nDeliver *momentum.*",
-  "heroLead": "Conferences spark ideas. We help you share them. Operating with agile crews across Cambridge and London, we capture every keynote and panel, delivering edited sessions and fast-turnaround social films while event momentum is at its peak.",
+  "heroLead": "Agile crews across Cambridge and London, capturing every keynote and panel with fast-turnaround edits while event momentum is live.",
   "heroDisplayAs": "video",
   "heroVideoPath": "/showreel.mp4",
   "heroImage": "/cambridge/stage-wide.webp",
   "breakdownHeading": "Cinema rigs & remote PTZ. *Live vision mixing.*",
-  "breakdownBody": "We combine manned cinema rigs for dynamic speaker tracking with discreet remote PTZ cameras operated from a single control desk. This captures multiple high-definition stage angles without crowding the room or blocking delegate sightlines, while on-site vision mixing integrates presentation slides with camera feeds in real time.",
+  "breakdownBody": "We combine manned cinema rigs for dynamic speaker tracking with discreet remote PTZ cameras operated from a single control desk.",
   "breakdownImage": "/cambridge/stage-wide.webp",
   "deliverables": [
     {
       "tag": "Roaming Coverage",
       "title": "On-Location Atmosphere & Networking",
-      "description": "Discreet roaming coverage capturing delegate networking, venue energy, and speaker soundbites, building a versatile asset library for future marketing and press."
+      "description": "Discreet roaming coverage of delegate networking, venue energy, and speaker soundbites for future marketing."
     },
     {
       "tag": "Stage Capture",
       "title": "Live-Mixed Keynotes & Slide Feeds",
-      "description": "Multi-camera stage recording synchronized with presentation slide decks. Using our on-site live mix, we top-and-tail each keynote with your corporate branding for rapid publishing."
+      "description": "Multi-camera stage capture synced with your slide decks and topped-and-tailed for rapid publishing."
     },
     {
       "tag": "Social Highlights",
       "title": "24–48h Wrap-Up Highlights & Reels",
-      "description": "High-energy 24–48h event wrap-up films cut to licensed soundtracks, delivered alongside captioned vertical (9:16) edits built for LinkedIn engagement."
+      "description": "High-energy 24–48h wrap-up films delivered alongside captioned vertical (9:16) edits for LinkedIn."
     }
   ],
   "ctaHeading": "Stage capture with *confidence.*",
-  "ctaDescription": "From multi-camera keynote stages in Cambridge and London to fast 24–48h highlight reels. Share your event dates and venue schedule for a dependable production brief.",
-  "ctaButtonLabel": "Discuss Your Event Coverage →"
+  "ctaDescription": "Share your event dates and venue schedule for a dependable production brief.",
+  "ctaButtonLabel": "Discuss Your Event →"
 }

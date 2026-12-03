@@ -6,7 +6,7 @@
   "canonicalURL": "https://filmeditrun.co.uk/london/",
   "heroTag": "London Production Hub",
   "heroHeading": "Corporate Video Production\nin *London.*",
-  "heroSubtitle": "Multi-camera production for London conferences, summits, and corporate headquarters. High-impact stage coverage and executive interviews delivered with calm composure and technical discipline.",
+  "heroSubtitle": "Multi-camera executive interviews and stage coverage for London conferences, summits, and corporate headquarters.",
   "heroCtaLabel": "Discuss Your London Project",
   "heroCtaLink": "/contact",
   "displayAs": "local-video",
@@ -15,7 +15,7 @@
   "imagePath": "/og-image.jpg",
   "expertiseTag": "Capital Production",
   "expertiseHeading": "Filming Across London’s Venues & Corporate Headquarters",
-  "expertiseDescription": "From multi-stage keynotes at major exhibition centres to executive thought leadership in Central London boardrooms, our crews work seamlessly alongside event producers and internal communications teams.",
+  "expertiseDescription": "From exhibition centres to Central London boardrooms, our crews work seamlessly alongside your event and comms teams.",
   "expertiseBullets": [
     "Multi-camera summit & keynote recording",
     "Executive boardroom interviews & case studies",
@@ -33,19 +33,19 @@
   "faqs": [
     {
       "question": "Can you deliver keynote highlights while our conference is still underway?",
-      "answer": "Yes. For summits with immediate press or social requirements, we offer dedicated fast-turnaround workflows, delivering polished keynote soundbites and vertical LinkedIn cutdowns within 24 to 48 hours while event momentum is highest."
+      "answer": "Yes. We deliver polished keynote soundbites and vertical LinkedIn cutdowns within 24 to 48 hours while event momentum is highest."
     },
     {
       "question": "Can you capture stage presentations and executive interviews simultaneously?",
-      "answer": "Yes. We configure modular camera setups tailored to your programme. While main cameras capture the stage keynote and direct presentation slides, a dedicated unit can record 1-on-1 executive interviews in a quiet breakout room."
+      "answer": "Yes. While main cameras capture the stage and slides, a dedicated unit can record executive interviews in a breakout room."
     },
     {
       "question": "How do you coordinate with our event production team and venue schedule?",
-      "answer": "We liaise directly with your event organisers and venue AV teams in advance to confirm technical inputs, stage audio feeds, and schedules, ensuring filming runs smoothly alongside your live agenda without obstructing delegates."
+      "answer": "We liaise with your organisers and venue AV teams in advance to confirm audio feeds and schedules without obstructing delegates."
     }
   ],
-  "bottomCtaHeading": "Planning a conference or shoot in *London?*",
-  "bottomCtaBody": "From Central London keynotes to executive interviews, our agile crews deliver high-impact filming with a compact on-site footprint.",
+  "bottomCtaHeading": "Planning a conference or\nshoot in *London?*",
+  "bottomCtaBody": "Agile crews delivering high-impact London filming with a compact on-site footprint.",
   "bottomCtaLabel": "Discuss Your London Project →",
   "bottomCtaLink": "/contact"
 }

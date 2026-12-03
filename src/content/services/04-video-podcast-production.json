@@ -10,28 +10,28 @@
   "cardVideoPath": "/showreel.mp4",
   "heroTag": "Video Podcasts & Series",
   "heroHeading": "One conversation. \nMultiply your *reach.*",
-  "heroLead": "The most powerful thought leadership starts with a conversation. We can design and build a modular, acoustically controlled set inside your workspace, turning one half-day recording into full master episodes and a month of high-reach LinkedIn cutdowns.",
+  "heroLead": "The most powerful thought leadership starts with a conversation. We turn one half-day recording in your workspace into full episodes and LinkedIn cutdowns.",
   "heroDisplayAs": "video",
   "heroVideoPath": "/showreel.mp4",
   "heroImage": "/work/handheld.webp",
   "breakdownHeading": "One recording session. *An ongoing content engine.*",
-  "breakdownBody": "We turn a single morning of conversation into weeks of multi-platform reach. Full-length master episodes, vertical cutdowns for LinkedIn, and calibrated audio deliver continuous thought leadership.",
+  "breakdownBody": "One morning of conversation becomes weeks of content: full master episodes, vertical LinkedIn clips, and calibrated audio.",
   "breakdownImage": "/Mic.avif",
   "deliverables": [
     {
       "tag": "Visual Identity",
       "title": "Show Identity & Bespoke Staging",
-      "description": "We design the complete aesthetic for your series: reusable set styling, cinematic camera angles, studio lighting, and on-brand graphics."
+      "description": "Reusable set styling, multi-camera angles, studio lighting, and on-brand graphics for your series."
     },
     {
       "tag": "Social Cutdowns",
       "title": "Vertical LinkedIn & Social Cutdowns",
-      "description": "High-impact vertical 9:16 clips with styled burned-in captions, spotlighting key executive insights to build organic reach and discussion across LinkedIn feeds."
+      "description": "High-impact 9:16 clips with styled captions, spotlighting key insights for organic LinkedIn reach."
     },
     {
       "tag": "Multi-Platform",
       "title": "Multi-Platform Master Delivery",
-      "description": "Full-resolution 4K master episodes for YouTube, video exports for Spotify, and mastered audio feeds—complete with timecoded chapter markers for effortless multi-channel publishing."
+      "description": "4K YouTube masters, Spotify video exports, and mastered audio feeds with timecoded chapter markers."
     }
   ],
   "ctaHeading": "Start your executive *series.*",

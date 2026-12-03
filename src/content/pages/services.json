@@ -3,7 +3,7 @@
   "seoDescription": "Explore FilmEditRun's modular video production services across Cambridge and London: event filming, conference coverage, brand films, podcasts, and post-production.",
   "headerTag": "SERVICES",
   "heading": "Modular *filming.*\nAgile *post-production.*",
-  "description": "End-to-end production capabilities configured around your brief: from multi-camera live stage capture to precision editing, colour grading, and motion design.",
+  "description": "End-to-end production configured around your brief, including filming, editing, colour grading and motion design.",
   "displayAs": "gradient",
   "imagePath": "/cambridge/stage-wide.webp",
   "localVideoPath": "/showreel.mp4",
@@ -13,36 +13,36 @@
   "heroGradientColor2": "#09090c",
   "processTag": "PRODUCTION METHODOLOGY",
   "processHeading": "Designed for clarity. *Delivered with confidence.*",
-  "processDescription": "A transparent four-stage methodology built around your schedule, ensuring technical precision and narrative focus at every step.",
+  "processDescription": "A transparent four-stage process built around your schedule, from brief to final delivery.",
   "processSteps": [
     {
       "step": "01",
-      "title": "Discovery & Pre-Production",
+      "title": "Pre-Production",
       "tag": "STAGE 01",
-      "description": "We align with your team on core messaging, audience intent, and required formats. From interview preparation to shooting schedules, we plan the setup around your brief with minimal demand on your team's time."
+      "description": "We align on messaging, formats, and schedules upfront, with minimal demand on your team's time."
     },
     {
       "step": "02",
       "title": "On-Location Filming",
       "tag": "STAGE 02",
-      "description": "Configuring single or multi-camera setups, wireless vocal audio, and clean slide integration according to the demands of your venue, ensuring speakers stay composed and look authoritative on camera."
+      "description": "Single or multi-camera setups, wireless audio, and slide integration tailored to your venue."
     },
     {
       "step": "03",
       "title": "Editorial & Review",
       "tag": "STAGE 03",
-      "description": "Structuring your film for clarity and impact, integrating your on-brand assets, lower thirds, and colour palette. Direct review links let stakeholders leave frame-accurate feedback on the timeline, ensuring smooth internal sign-off."
+      "description": "Structured storytelling with your brand assets, plus frame-accurate review links for effortless sign-off."
     },
     {
       "step": "04",
       "title": "Versioning & Delivery",
       "tag": "STAGE 04",
-      "description": "Exporting finished deliverables configured for your specific channels: high-resolution widescreen films for keynotes and web, plus optional subtitled 9:16 and 1:1 cutdowns built for LinkedIn and digital campaigns."
+      "description": "Widescreen masters for web and keynotes, alongside subtitled 9:16 and 1:1 social cutdowns."
     }
   ],
   "ctaTag": "PROJECT SCOPING",
   "ctaHeading": "Let’s discuss your *production brief.*",
-  "ctaText": "Tell us about your upcoming project, venue, or timeline. We configure the setup around your brief and provide a transparent quote.",
+  "ctaText": "Tell us about your upcoming project, venue, or timeline.",
   "ctaButtonLabel": "Start Project Brief",
   "ctaButtonLink": "/contact"
 }

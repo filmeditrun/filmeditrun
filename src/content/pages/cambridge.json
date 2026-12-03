@@ -6,7 +6,7 @@
   "canonicalURL": "https://filmeditrun.co.uk/cambridge/",
   "heroTag": "Cambridge Production Hub",
   "heroHeading": "Corporate Video Production\nin *Cambridge.*",
-  "heroSubtitle": "On-location filming for Cambridge’s technology, science, and academic leaders. We capture conferences, research stories, and executive interviews with calm focus and technical precision.",
+  "heroSubtitle": "On-location filming for Cambridge's technology, science, and academic leaders: conferences, research stories, and executive interviews.",
   "heroCtaLabel": "Discuss Your Cambridge Project",
   "heroCtaLink": "/contact",
   "displayAs": "local-video",
@@ -33,18 +33,18 @@
   "faqs": [
     {
       "question": "How do you help executives, scientists, and non-actors feel confident on camera?",
-      "answer": "We adapt to your team: conducting relaxed conversational interviews to draw out natural authority, or providing on-camera teleprompters so leadership and technical teams can deliver approved, scripted messaging with complete confidence."
+      "answer": "We adapt to your team with relaxed conversational interviews or on-camera teleprompters, so leadership and technical teams speak with confidence."
     },
     {
       "question": "Can you align the films with our brand guidelines and technical assets?",
-      "answer": "Yes. We work directly with your brand guidelines, typography, and colour palettes. From on-brand lower thirds and motion graphics to high-resolution slide integration, every deliverable is built to sit natively within your corporate identity."
+      "answer": "Yes. We work directly with your brand guidelines, typography, and colour palettes across lower thirds, motion graphics, and slides."
     },
     {
       "question": "How does the review and sign-off process work with multiple stakeholders?",
-      "answer": "We share draft cuts via timecoded, frame-accurate review links. Communications leads, scientific advisors, and project stakeholders can leave precise feedback directly on the timeline, eliminating confusing email chains and streamlining final sign-off."
+      "answer": "We share draft cuts via frame-accurate review links, letting stakeholders leave precise timeline feedback for streamlined sign-off."
     }
   ],
-  "bottomCtaHeading": "Planning a shoot or event in *Cambridge?*",
+  "bottomCtaHeading": "Planning a shoot or\nevent in *Cambridge?*",
   "bottomCtaBody": "Calm, low-profile filming configured around your venue and schedule, from historic College halls to science park campuses.",
   "bottomCtaLabel": "Discuss Your Cambridge Project →",
   "bottomCtaLink": "/contact"

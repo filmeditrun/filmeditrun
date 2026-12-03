@@ -71,24 +71,16 @@ const displaySecondaryLink = secondaryButtonLink;
 
   <!-- 3. Centered Content Container (Completely Breathable, Zero-Card) -->
   <div class="relative z-20 max-w-4xl mx-auto px-6 text-center">
-    
-    <!-- Clean Eyebrow Badge -->
-    {displayTag && (
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold mb-6">
-        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-        <span class="keep-white">{displayTag}</span>
-      </div>
-    )}
 
     <!-- Editorial Headline (Asterisk gradient accent supported) -->
     <h2 
-      class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white keep-white mb-6 leading-tight max-w-3xl mx-auto select-text drop-shadow-md"
+      class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white keep-white mb-6 leading-tight max-w-3xl mx-auto select-text drop-shadow-md"
       set:html={parseHeading(displayHeading)}
     />
 
     <!-- Narrative Subtitle / Description -->
     {displayDescription && (
-      <p class="text-neutral-300 keep-white text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed mb-10 select-text">
+      <p class="text-neutral-300 keep-white text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed mb-10 select-text whitespace-pre-line">
         {displayDescription}
       </p>
     )}
@@ -122,7 +114,6 @@ const displaySecondaryLink = secondaryButtonLink;
       <div class="pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-y-3 gap-x-8 text-xs font-mono text-neutral-400 keep-white">
         {trustSignals.map((signal) => (
           <span class="flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
             <span>{signal}</span>
           </span>
         ))}

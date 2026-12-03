@@ -191,27 +191,23 @@ const expertiseImage = (cambridge as any).expertiseImage || "/cambridge/stage-wi
       </div>
 
       <!-- Main Banner Content -->
-      <div class="relative z-20 max-w-6xl mx-auto px-6 w-full">
+      <div class="relative z-20 max-w-7xl mx-auto px-6 w-full">
         
-        <!-- Studio Category Eyebrow Badge (TinaCMS Editable) -->
-        <div class="mb-6">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-widest font-semibold backdrop-blur-md bg-amber-500/10 border border-amber-500/25 text-amber-400 shadow-sm shadow-amber-500/10 select-none">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
-            </span>
-            <span>{cambridge.heroTag || "Cambridge Production Hub"}</span>
-          </div>
+        <!-- Eyebrow Category Tag (Site-Wide Standard) -->
+        <div class="inline-flex items-center gap-2 mb-6">
+          <span class="text-xs uppercase tracking-widest text-amber-500 font-mono font-semibold">
+            {cambridge.heroTag || "Cambridge Production Hub"}
+          </span>
         </div>
 
         <!-- Large Title with Asterisk Gradient Support -->
         <h1 
-          class="text-4xl sm:text-6xl lg:text-7xl font-black text-white keep-white tracking-tight leading-[1.08] mb-6 max-w-4xl text-balance"
+          class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white keep-white tracking-tight leading-[1.08] mb-6 max-w-4xl text-balance"
           set:html={parseHeroHeading(cambridge.heroHeading || (cambridge.heroHeadingPrefix ? `${cambridge.heroHeadingPrefix}\n*${cambridge.heroHeadingHighlight}*` : "Corporate Video Production\nin *Cambridge.*"))}
         />
 
         <!-- Hero Lead Hook / Value Proposition -->
-        <p class="text-base sm:text-lg lg:text-xl text-neutral-300 font-normal leading-relaxed tracking-[-0.01em] max-w-2xl mb-8">
+        <p class="text-base sm:text-lg text-neutral-300 font-normal leading-relaxed tracking-[-0.01em] max-w-2xl mb-8">
           {cambridge.heroSubtitle}
         </p>
 
@@ -264,7 +260,6 @@ const expertiseImage = (cambridge as any).expertiseImage || "/cambridge/stage-wi
     </section>
     <section class="max-w-6xl mx-auto px-6 py-16 sm:py-20 border-t border-neutral-900">
       <div class="flex items-center gap-3 mb-6">
-        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
         <span class="text-xs uppercase tracking-widest text-amber-500 font-mono font-semibold">
           {lookbookTag}
         </span>

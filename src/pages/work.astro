@@ -158,22 +158,23 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
       </div>
 
       <!-- Main Banner Content -->
-      <div class="relative z-20 max-w-6xl mx-auto px-6 w-full">
+      <div class="relative z-20 max-w-7xl mx-auto px-6 w-full">
         
-        <!-- Studio Category Eyebrow Badge -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono tracking-widest text-amber-400 uppercase mb-6 backdrop-blur-sm">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-          <span>{workPage.headerTag || "Selected Work"}</span>
+        <!-- Eyebrow Category Tag (Site-Wide Standard) -->
+        <div class="inline-flex items-center gap-2 mb-6">
+          <span class="text-xs uppercase tracking-widest text-amber-500 font-mono font-semibold">
+            {workPage.headerTag || "Selected Work"}
+          </span>
         </div>
 
         <!-- Large Title with Asterisk Gradient Support -->
         <h1 
-          class="text-4xl sm:text-6xl lg:text-7xl font-black text-white keep-white tracking-tight leading-[1.08] mb-6 max-w-4xl text-balance"
+          class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white keep-white tracking-tight leading-[1.08] mb-6 max-w-4xl text-balance"
           set:html={parseHeading(workPage.heading)}
         />
 
         <!-- Hero Lead Hook / Value Proposition -->
-        <p class="text-base sm:text-lg lg:text-xl text-neutral-300 font-normal leading-relaxed tracking-[-0.01em] max-w-2xl mb-8">
+        <p class="text-base sm:text-lg text-neutral-300 font-normal leading-relaxed tracking-[-0.01em] max-w-2xl mb-8">
           {workPage.description}
         </p>
 
@@ -214,12 +215,11 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
       <!-- Section Header -->
       <div class="pb-8 border-b border-white/10">
         <div class="flex items-center gap-2 mb-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
           <span class="text-xs uppercase tracking-widest text-amber-500 font-mono font-semibold">
             {workPage.archiveTag}
           </span>
         </div>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white" set:html={parseSectionHeading(workPage.archiveHeading)} />
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white" set:html={parseSectionHeading(workPage.archiveHeading)} />
       </div>
 
       <!-- 1. Pure CSS Category Filter Radio Inputs (Zero-JS) -->
@@ -246,7 +246,7 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
         <label 
           for="filter-all"
           id="label-filter-all"
-          class="filter-pill min-h-[40px] inline-flex items-center justify-center px-4.5 py-2 sm:px-4 sm:py-2 rounded-full font-mono text-xs uppercase tracking-wider transition-all cursor-pointer select-none border border-white/10 bg-neutral-900/80 text-neutral-400 hover:text-white hover:bg-neutral-800 active:scale-95 [touch-action:manipulation]"
+          class="filter-pill min-h-[40px] inline-flex items-center justify-center px-4.5 py-2 sm:px-4 sm:py-2 rounded-xl font-mono text-xs uppercase tracking-wider transition-all cursor-pointer select-none border border-white/10 bg-neutral-900/80 text-neutral-400 hover:text-white hover:bg-neutral-800 active:scale-95 [touch-action:manipulation]"
         >
           {workPage.filterAllLabel}
         </label>
@@ -256,7 +256,7 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
             <label 
               for={`filter-${filterSlug}`}
               id={`label-filter-${filterSlug}`}
-              class="filter-pill min-h-[40px] inline-flex items-center justify-center px-4.5 py-2 sm:px-4 sm:py-2 rounded-full font-mono text-xs uppercase tracking-wider transition-all cursor-pointer select-none border border-white/10 bg-neutral-900/80 text-neutral-400 hover:text-white hover:bg-neutral-800 active:scale-95 [touch-action:manipulation]"
+              class="filter-pill min-h-[40px] inline-flex items-center justify-center px-4.5 py-2 sm:px-4 sm:py-2 rounded-xl font-mono text-xs uppercase tracking-wider transition-all cursor-pointer select-none border border-white/10 bg-neutral-900/80 text-neutral-400 hover:text-white hover:bg-neutral-800 active:scale-95 [touch-action:manipulation]"
             >
               {category}
             </label>

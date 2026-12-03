@@ -302,25 +302,22 @@ const breakdownImage = service.breakdownImage || (service as any).imagePath || s
       </div>
 
       <!-- Main Banner Content -->
-      <div class="relative z-20 max-w-6xl mx-auto px-6 w-full">
+      <div class="relative z-20 max-w-7xl mx-auto px-6 w-full">
         
-        <!-- Category Eyebrow Badge (TinaCMS Editable via heroTag or tag) -->
-        <div class="mb-6">
-          <div class:list={[
-            "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-widest font-semibold backdrop-blur-md select-none",
-            isHeroLight 
-              ? "bg-amber-500/15 border border-amber-600/30 text-amber-700 shadow-sm" 
-              : "bg-amber-500/10 border border-amber-500/25 text-amber-400 shadow-sm shadow-amber-500/10"
+        <!-- Eyebrow Category Tag (Site-Wide Standard) -->
+        <div class="inline-flex items-center gap-2 mb-6">
+          <span class:list={[
+            "text-xs uppercase tracking-widest font-mono font-semibold",
+            isHeroLight ? "text-amber-700" : "text-amber-500"
           ]}>
-            <span class:list={["w-1.5 h-1.5 rounded-full animate-pulse", isHeroLight ? "bg-amber-600" : "bg-amber-400"]}></span>
-            <span>{service.heroTag || service.tag || "Production Discipline"}</span>
-          </div>
+            {service.heroTag || service.tag || "Production Discipline"}
+          </span>
         </div>
 
         <!-- Large Title with Asterisk Gradient Support -->
         <h1 
           class:list={[
-            "text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] mb-6 max-w-4xl text-balance",
+            "text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] mb-6 max-w-4xl text-balance",
             isHeroLight ? "text-[#09090b]" : "text-white keep-white"
           ]}
           set:html={parseHeading(service.heroHeading || service.title)}
@@ -328,7 +325,7 @@ const breakdownImage = service.breakdownImage || (service as any).imagePath || s
 
         <!-- Hero Lead Hook / Value Proposition -->
         <p class:list={[
-          "text-base sm:text-lg lg:text-xl font-normal leading-relaxed tracking-[-0.01em] max-w-2xl mb-8",
+          "text-base sm:text-lg font-normal leading-relaxed tracking-[-0.01em] max-w-2xl mb-8",
           isHeroLight ? "text-[#374151]" : "text-neutral-300"
         ]}>
           {service.heroLead || service.description}
@@ -362,7 +359,7 @@ const breakdownImage = service.breakdownImage || (service as any).imagePath || s
             {service.heroTag || service.tag || "Production Scope"}
           </span>
           <h2 
-            class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.12]"
+            class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-[1.12]"
             set:html={parseHeadingWithLine(service.breakdownHeading || "Engineered for Precision & Impact.")}
           />
           <p class="text-neutral-300 text-base sm:text-lg leading-relaxed font-light">
@@ -445,7 +442,6 @@ const breakdownImage = service.breakdownImage || (service as any).imagePath || s
       <div class="relative z-10 max-w-6xl mx-auto px-6">
       <div class="flex items-center justify-between mb-8">
         <div class="flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
           <h3 class="text-xs uppercase tracking-widest font-mono text-neutral-400">Additional Services</h3>
         </div>
         <a href="/services" class="text-xs font-mono uppercase tracking-widest text-amber-500 hover:text-amber-400 transition-colors">
@@ -459,7 +455,7 @@ const breakdownImage = service.breakdownImage || (service as any).imagePath || s
             href={other.link || `/services/${other.slug}`}
             class="group relative flex items-start justify-between gap-3 p-5 rounded-xl border border-line bg-neutral-900/40 hover:bg-neutral-900/80 hover:border-amber-500/50 transition-all duration-300 shadow-md hover:-translate-y-1 h-full"
           >
-            <h4 class="text-sm font-bold text-white group-hover:text-amber-400 transition-colors leading-snug">
+            <h4 class="text-sm font-medium text-white group-hover:text-amber-400 transition-colors leading-snug">
               {other.title}
             </h4>
             <span class="text-neutral-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all duration-200 text-sm font-bold shrink-0 mt-0.5" aria-hidden="true">
