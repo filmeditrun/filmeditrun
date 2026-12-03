@@ -205,7 +205,7 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
       <div>
         <a
           href="/contact"
-          class="inline-flex items-center justify-center bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold px-6 py-3 sm:px-8 sm:py-3.5 rounded-xl text-sm sm:text-base transition-all shadow-xl shadow-amber-500/20 hover:scale-[1.02] text-center"
+          class="inline-flex items-center justify-center bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl text-sm transition-all shadow-xl shadow-amber-500/20 hover:scale-[1.02] text-center"
         >
           Start Project Brief &rarr;
         </a>
@@ -315,7 +315,7 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
 
     <!-- Protected Darkroom Content Wrapper (Preserves pure white text in all 3 color grades) -->
     <div class="relative z-10 max-w-5xl mx-auto px-6 text-center bg-transparent">
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] text-white keep-white">
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight leading-[1.1] text-white keep-white">
         Precision with <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">passion.</span>
       </h2>
     </div>
@@ -343,10 +343,10 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
             </span>
           </div>
           <h2 
-            class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight"
+            class="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight text-white leading-tight"
             set:html={parseHeadingWithLine(processHeading)}
           />
-          <p class="text-neutral-400 text-sm sm:text-base max-w-xl mt-3 font-light leading-relaxed">
+          <p class="text-neutral-400 text-sm max-w-xl mt-3 font-light leading-relaxed">
             {processDescription}
           </p>
         </div>
@@ -373,13 +373,8 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
           {processSteps.map((step) => (
             <div class="group relative flex flex-col bg-neutral-950/70 hover:bg-neutral-950/95 border border-neutral-800/80 hover:border-amber-500/50 rounded-2xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-amber-500/10 backdrop-blur-sm">
               
-              <!-- Top Node & Stage Tag -->
-              <div class="flex items-center justify-between mb-6">
-                <!-- Step Number Node -->
-                <div class="w-14 h-14 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center font-mono font-bold text-amber-400 text-lg shadow-inner group-hover:border-amber-500/60 group-hover:text-amber-300 transition-all duration-300">
-                  {step.step}
-                </div>
-
+              <!-- Top Stage Tag -->
+              <div class="flex items-center justify-between mb-4">
                 <!-- Stage Category Pill -->
                 <span class="text-[11px] uppercase tracking-wider font-mono text-neutral-400 font-medium bg-neutral-900/80 border border-neutral-800/80 px-2.5 py-1 rounded-md">
                   {step.tag}
@@ -387,7 +382,7 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
               </div>
 
               <!-- Step Title -->
-              <h3 class="text-lg sm:text-xl font-bold text-white mb-3 tracking-tight group-hover:text-amber-400 transition-colors duration-300">
+              <h3 class="text-lg sm:text-xl font-medium text-white mb-3 tracking-tight group-hover:text-amber-400 transition-colors duration-300">
                 {step.title}
               </h3>
 

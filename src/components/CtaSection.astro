@@ -74,7 +74,7 @@ const displaySecondaryLink = secondaryButtonLink;
 
     <!-- Editorial Headline (Asterisk gradient accent supported) -->
     <h2 
-      class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white keep-white mb-6 leading-tight max-w-3xl mx-auto select-text drop-shadow-md"
+      class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white keep-white mb-6 leading-tight max-w-3xl mx-auto select-text drop-shadow-md"
       set:html={parseHeading(displayHeading)}
     />
 
@@ -93,7 +93,7 @@ const displaySecondaryLink = secondaryButtonLink;
       <!-- Primary High-Contrast Conversion Button -->
       <a
         href={displayPrimaryLink}
-        class="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-8 sm:py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-neutral-950 font-bold text-sm sm:text-base tracking-wide shadow-xl shadow-amber-500/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
+        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-neutral-950 font-bold text-sm tracking-wide shadow-xl shadow-amber-500/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
       >
         <span>{displayPrimaryLabel}</span>
       </a>
@@ -102,7 +102,7 @@ const displaySecondaryLink = secondaryButtonLink;
       {displaySecondaryLabel && displaySecondaryLink && (
         <a
           href={displaySecondaryLink}
-          class="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-xl bg-white/5 border border-white/15 hover:border-amber-500/50 hover:bg-white/10 text-sm sm:text-base font-medium text-white keep-white transition-all shadow-lg"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-xl bg-white/5 border border-white/15 hover:border-amber-500/50 hover:bg-white/10 text-sm font-medium text-white keep-white transition-all shadow-lg"
         >
           <span>{displaySecondaryLabel}</span>
         </a>

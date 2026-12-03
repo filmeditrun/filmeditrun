@@ -250,6 +250,7 @@ export const ServicePartsFragmentDoc = gql`
   cardDisplayAs
   cardGradientColor1
   cardGradientColor2
+  cardSolidColor
   cardImage
   cardVideoPath
   heroTag

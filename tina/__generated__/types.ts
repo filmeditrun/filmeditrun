@@ -1043,6 +1043,7 @@ export type Service = Node & Document & {
   cardDisplayAs?: Maybe<Scalars['String']['output']>;
   cardGradientColor1?: Maybe<Scalars['String']['output']>;
   cardGradientColor2?: Maybe<Scalars['String']['output']>;
+  cardSolidColor?: Maybe<Scalars['String']['output']>;
   cardImage?: Maybe<Scalars['String']['output']>;
   cardVideoPath?: Maybe<Scalars['String']['output']>;
   heroTag: Scalars['String']['output'];
@@ -1083,6 +1084,7 @@ export type ServiceFilter = {
   cardDisplayAs?: InputMaybe<StringFilter>;
   cardGradientColor1?: InputMaybe<StringFilter>;
   cardGradientColor2?: InputMaybe<StringFilter>;
+  cardSolidColor?: InputMaybe<StringFilter>;
   cardImage?: InputMaybe<ImageFilter>;
   cardVideoPath?: InputMaybe<StringFilter>;
   heroTag?: InputMaybe<StringFilter>;
@@ -2328,6 +2330,7 @@ export type ServiceMutation = {
   cardDisplayAs?: InputMaybe<Scalars['String']['input']>;
   cardGradientColor1?: InputMaybe<Scalars['String']['input']>;
   cardGradientColor2?: InputMaybe<Scalars['String']['input']>;
+  cardSolidColor?: InputMaybe<Scalars['String']['input']>;
   cardImage?: InputMaybe<Scalars['String']['input']>;
   cardVideoPath?: InputMaybe<Scalars['String']['input']>;
   heroTag?: InputMaybe<Scalars['String']['input']>;
@@ -2872,6 +2875,7 @@ export type ServiceFilter = {
   cardDisplayAs?: StringFilter | null | undefined;
   cardGradientColor1?: StringFilter | null | undefined;
   cardGradientColor2?: StringFilter | null | undefined;
+  cardSolidColor?: StringFilter | null | undefined;
   cardImage?: ImageFilter | null | undefined;
   cardVideoPath?: StringFilter | null | undefined;
   heroTag?: StringFilter | null | undefined;
@@ -3157,7 +3161,7 @@ export type SiteSettingsPartsFragment = { __typename: 'SiteSettings', siteName: 
 
 export type ServicesPagePartsFragment = { __typename: 'ServicesPage', seoTitle: string, seoDescription: string | null, headerTag: string, heading: string, description: string, displayAs: string | null, imagePath: string | null, heroOverlay: string | null, heroOverlayAmount: number | null, localVideoPath: string | null, heroSolidColor: string | null, heroGradientDirection: string | null, heroGradientColor1: string | null, heroGradientColor2: string | null, processTag: string | null, processHeading: string | null, processDescription: string | null, ctaTag: string | null, ctaHeading: string | null, ctaText: string | null, ctaButtonLabel: string | null, ctaButtonLink: string | null, processSteps: Array<{ __typename: 'ServicesPageProcessSteps', step: string, title: string, tag: string, description: string } | null> | null };
 
-export type ServicePartsFragment = { __typename: 'Service', order: string, title: string, tag: string | null, slug: string, seoTitle: string, seoDescription: string, cardDisplayAs: string | null, cardGradientColor1: string | null, cardGradientColor2: string | null, cardImage: string | null, cardVideoPath: string | null, heroTag: string, heroHeading: string, heroLead: string, heroDisplayAs: string | null, heroGradientColor1: string | null, heroGradientColor2: string | null, heroVideoPath: string | null, heroImage: string | null, heroOverlay: string | null, heroOverlayAmount: number | null, breakdownHeading: string | null, breakdownBody: string | null, breakdownImage: string | null, ctaHeading: string, ctaDescription: string, ctaButtonLabel: string, deliverables: Array<{ __typename: 'ServiceDeliverables', tag: string, title: string, description: string } | null> | null };
+export type ServicePartsFragment = { __typename: 'Service', order: string, title: string, tag: string | null, slug: string, seoTitle: string, seoDescription: string, cardDisplayAs: string | null, cardGradientColor1: string | null, cardGradientColor2: string | null, cardSolidColor: string | null, cardImage: string | null, cardVideoPath: string | null, heroTag: string, heroHeading: string, heroLead: string, heroDisplayAs: string | null, heroGradientColor1: string | null, heroGradientColor2: string | null, heroVideoPath: string | null, heroImage: string | null, heroOverlay: string | null, heroOverlayAmount: number | null, breakdownHeading: string | null, breakdownBody: string | null, breakdownImage: string | null, ctaHeading: string, ctaDescription: string, ctaButtonLabel: string, deliverables: Array<{ __typename: 'ServiceDeliverables', tag: string, title: string, description: string } | null> | null };
 
 export type WorkPagePartsFragment = { __typename: 'WorkPage', seoTitle: string, seoDescription: string, headerTag: string, heading: string, description: string, heroVideoPath: string | null, heroPosterPath: string | null, heroOverlay: string | null, heroOverlayAmount: number | null, videoButtonLabel: string, scrollIndicatorText: string, showArchive: boolean | null, archiveTag: string, archiveHeading: string, filterAllLabel: string, closeModalLabel: string, projects: Array<{ __typename: 'WorkPageProjects', title: string, client: string, category: string, thumbnail: string, videoUrl: string } | null> | null };
 
@@ -3296,7 +3300,7 @@ export type ServiceQueryVariables = Exact<{
 }>;
 
 
-export type ServiceQuery = { service: { __typename: 'Service', id: string, order: string, title: string, tag: string | null, slug: string, seoTitle: string, seoDescription: string, cardDisplayAs: string | null, cardGradientColor1: string | null, cardGradientColor2: string | null, cardImage: string | null, cardVideoPath: string | null, heroTag: string, heroHeading: string, heroLead: string, heroDisplayAs: string | null, heroGradientColor1: string | null, heroGradientColor2: string | null, heroVideoPath: string | null, heroImage: string | null, heroOverlay: string | null, heroOverlayAmount: number | null, breakdownHeading: string | null, breakdownBody: string | null, breakdownImage: string | null, ctaHeading: string, ctaDescription: string, ctaButtonLabel: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, deliverables: Array<{ __typename: 'ServiceDeliverables', tag: string, title: string, description: string } | null> | null } };
+export type ServiceQuery = { service: { __typename: 'Service', id: string, order: string, title: string, tag: string | null, slug: string, seoTitle: string, seoDescription: string, cardDisplayAs: string | null, cardGradientColor1: string | null, cardGradientColor2: string | null, cardSolidColor: string | null, cardImage: string | null, cardVideoPath: string | null, heroTag: string, heroHeading: string, heroLead: string, heroDisplayAs: string | null, heroGradientColor1: string | null, heroGradientColor2: string | null, heroVideoPath: string | null, heroImage: string | null, heroOverlay: string | null, heroOverlayAmount: number | null, breakdownHeading: string | null, breakdownBody: string | null, breakdownImage: string | null, ctaHeading: string, ctaDescription: string, ctaButtonLabel: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, deliverables: Array<{ __typename: 'ServiceDeliverables', tag: string, title: string, description: string } | null> | null } };
 
 export type ServiceConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -3308,7 +3312,7 @@ export type ServiceConnectionQueryVariables = Exact<{
 }>;
 
 
-export type ServiceConnectionQuery = { serviceConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Service', id: string, order: string, title: string, tag: string | null, slug: string, seoTitle: string, seoDescription: string, cardDisplayAs: string | null, cardGradientColor1: string | null, cardGradientColor2: string | null, cardImage: string | null, cardVideoPath: string | null, heroTag: string, heroHeading: string, heroLead: string, heroDisplayAs: string | null, heroGradientColor1: string | null, heroGradientColor2: string | null, heroVideoPath: string | null, heroImage: string | null, heroOverlay: string | null, heroOverlayAmount: number | null, breakdownHeading: string | null, breakdownBody: string | null, breakdownImage: string | null, ctaHeading: string, ctaDescription: string, ctaButtonLabel: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, deliverables: Array<{ __typename: 'ServiceDeliverables', tag: string, title: string, description: string } | null> | null } | null } | null> | null } };
+export type ServiceConnectionQuery = { serviceConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Service', id: string, order: string, title: string, tag: string | null, slug: string, seoTitle: string, seoDescription: string, cardDisplayAs: string | null, cardGradientColor1: string | null, cardGradientColor2: string | null, cardSolidColor: string | null, cardImage: string | null, cardVideoPath: string | null, heroTag: string, heroHeading: string, heroLead: string, heroDisplayAs: string | null, heroGradientColor1: string | null, heroGradientColor2: string | null, heroVideoPath: string | null, heroImage: string | null, heroOverlay: string | null, heroOverlayAmount: number | null, breakdownHeading: string | null, breakdownBody: string | null, breakdownImage: string | null, ctaHeading: string, ctaDescription: string, ctaButtonLabel: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, deliverables: Array<{ __typename: 'ServiceDeliverables', tag: string, title: string, description: string } | null> | null } | null } | null> | null } };
 
 export type WorkPageQueryVariables = Exact<{
   relativePath: string;
@@ -3726,6 +3730,7 @@ export const ServicePartsFragmentDoc = gql`
   cardDisplayAs
   cardGradientColor1
   cardGradientColor2
+  cardSolidColor
   cardImage
   cardVideoPath
   heroTag

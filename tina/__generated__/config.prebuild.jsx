@@ -2187,6 +2187,15 @@ var config_default = defineConfig({
             }
           },
           {
+            type: "string",
+            name: "cardSolidColor",
+            label: "Card Base Background Colour",
+            description: "Optional base background colour behind the Tech Grid (leave blank for #000000)",
+            ui: {
+              component: "color"
+            }
+          },
+          {
             type: "image",
             name: "cardImage",
             label: "Card Photo",

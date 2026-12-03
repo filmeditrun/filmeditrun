@@ -223,7 +223,7 @@ const isNoIndex = page.noindex === true || page.privacyStatus === "private" || (
           <div>
             <a
               href={page.heroCtaLink}
-              class="inline-flex items-center justify-center bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold px-6 py-3 sm:px-8 sm:py-3.5 rounded-xl text-sm sm:text-base transition-all shadow-xl shadow-amber-500/20 hover:scale-[1.02] text-center"
+              class="inline-flex items-center justify-center bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl text-sm transition-all shadow-xl shadow-amber-500/20 hover:scale-[1.02] text-center"
             >
               {page.heroCtaLabel} &rarr;
             </a>
@@ -247,12 +247,12 @@ const isNoIndex = page.noindex === true || page.privacyStatus === "private" || (
             </span>
           )}
           
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-4 leading-tight sm:leading-[1.15] text-white" set:html={formatRichText(page.section1Heading)} />
+          <h2 class="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight mb-4 leading-tight sm:leading-[1.15] text-white" set:html={formatRichText(page.section1Heading)} />
           
           <p class="text-base sm:text-lg leading-relaxed mb-6 font-light text-neutral-300" set:html={formatRichText(page.section1Description)} />
 
           {section1Bullets.length > 0 && (
-            <ul class="space-y-3 text-neutral-300 text-sm sm:text-base font-light leading-relaxed">
+            <ul class="space-y-3 text-neutral-300 text-sm font-light leading-relaxed">
               {section1Bullets.map((bullet) => (
                 <li class="flex items-start gap-3">
                   <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-2"></span>
@@ -314,14 +314,14 @@ const isNoIndex = page.noindex === true || page.privacyStatus === "private" || (
                 </span>
               )}
               
-              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-4 leading-tight sm:leading-[1.15] text-white" set:html={formatRichText(page.section2Heading)} />
+              <h2 class="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight mb-4 leading-tight sm:leading-[1.15] text-white" set:html={formatRichText(page.section2Heading)} />
               
               {page.section2Description && (
                 <p class="text-base sm:text-lg leading-relaxed mb-6 font-light text-neutral-300" set:html={formatRichText(page.section2Description)} />
               )}
 
               {section2Bullets.length > 0 && (
-                <ul class="space-y-3 text-neutral-300 text-sm sm:text-base font-light leading-relaxed">
+                <ul class="space-y-3 text-neutral-300 text-sm font-light leading-relaxed">
                   {section2Bullets.map((bullet) => (
                     <li class="flex items-start gap-3">
                       <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-2"></span>

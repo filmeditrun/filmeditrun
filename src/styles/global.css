@@ -462,14 +462,15 @@ body::before {
    =================================================================== */
 .tech-grid-surface {
   --tg-tint: var(--tg-custom-tint, #1e3a6e);
-  --tg-center: color-mix(in oklab, var(--tg-tint) 76%, white 24%);
-  background-color: #000000;
+  --tg-bg: var(--tg-custom-bg, #000000);
+  --tg-center: color-mix(in oklab, var(--tg-tint) 65%, var(--tg-bg));
+  background-color: var(--tg-bg);
   background-image:
-    radial-gradient(ellipse 74% 68% at 50% 44%, transparent 8%, rgba(0, 0, 0, 0.72) 66%, #000000 100%),
-    linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.32) 32%, transparent 58%),
+    radial-gradient(ellipse 74% 68% at 50% 44%, transparent 8%, color-mix(in oklab, var(--tg-bg) 72%, transparent) 66%, var(--tg-bg) 100%),
+    linear-gradient(to top, color-mix(in oklab, var(--tg-bg) 88%, transparent) 0%, color-mix(in oklab, var(--tg-bg) 32%, transparent) 32%, transparent 58%),
     linear-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.085) 1px, transparent 1px),
-    radial-gradient(ellipse 82% 74% at 50% 44%, var(--tg-center) 0%, color-mix(in oklab, var(--tg-tint) 55%, #000000) 55%, #000000 100%);
+    radial-gradient(ellipse 82% 74% at 50% 44%, var(--tg-center) 0%, color-mix(in oklab, var(--tg-tint) 55%, var(--tg-bg)) 55%, var(--tg-bg) 100%);
   background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px, 100% 100%;
   box-shadow: inset 0 0 56px 14px rgba(0, 0, 0, 0.82);
 }
@@ -503,14 +504,15 @@ body::before {
 /* Supernova Grade Adaptation: Saturated ultraviolet center with true dark edges */
 :is(html[data-theme="supernova"], html:has(#theme-choice-supernova:checked)) .tech-grid-surface {
   --tg-tint: color-mix(in oklab, var(--tg-custom-tint, #1e3a6e) 52%, var(--supernovaAccent, #9013FE));
-  --tg-center: color-mix(in oklab, var(--tg-tint) 80%, white 20%);
-  background-color: #030108 !important;
+  --tg-bg: var(--tg-custom-bg, #030108);
+  --tg-center: color-mix(in oklab, var(--tg-tint) 65%, var(--tg-bg));
+  background-color: var(--tg-bg) !important;
   background-image:
-    radial-gradient(ellipse 74% 68% at 50% 44%, transparent 8%, rgba(3, 1, 8, 0.74) 66%, #030108 100%),
-    linear-gradient(to top, rgba(3, 1, 8, 0.9) 0%, rgba(3, 1, 8, 0.35) 32%, transparent 58%),
+    radial-gradient(ellipse 74% 68% at 50% 44%, transparent 8%, color-mix(in oklab, var(--tg-bg) 74%, transparent) 66%, var(--tg-bg) 100%),
+    linear-gradient(to top, color-mix(in oklab, var(--tg-bg) 90%, transparent) 0%, color-mix(in oklab, var(--tg-bg) 35%, transparent) 32%, transparent 58%),
     linear-gradient(color-mix(in oklab, var(--supernovaAccent, #9013FE) 18%, rgba(255, 255, 255, 0.06)) 1px, transparent 1px),
     linear-gradient(90deg, color-mix(in oklab, var(--supernovaAccent, #9013FE) 18%, rgba(255, 255, 255, 0.06)) 1px, transparent 1px),
-    radial-gradient(ellipse 82% 74% at 50% 44%, var(--tg-center) 0%, color-mix(in oklab, var(--tg-tint) 55%, #030108) 55%, #030108 100%) !important;
+    radial-gradient(ellipse 82% 74% at 50% 44%, var(--tg-center) 0%, color-mix(in oklab, var(--tg-tint) 55%, var(--tg-bg)) 55%, var(--tg-bg) 100%) !important;
   background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px, 100% 100% !important;
 }
 

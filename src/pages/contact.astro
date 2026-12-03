@@ -241,7 +241,7 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
       <div class="flex justify-center">
         <a
           href="#brief-form"
-          class="inline-flex items-center justify-center bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold px-6 py-3 sm:px-8 sm:py-3.5 rounded-xl text-sm sm:text-base transition-all shadow-xl shadow-amber-500/20 hover:scale-[1.02] text-center"
+          class="inline-flex items-center justify-center bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl text-sm transition-all shadow-xl shadow-amber-500/20 hover:scale-[1.02] text-center"
         >
           Start Project Brief &darr;
         </a>
@@ -347,7 +347,7 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
                         value={opt.value} 
                         class="service-checkbox accent-amber-500 w-5 h-5 rounded flex-shrink-0" 
                       />
-                      <span class="text-sm sm:text-base text-neutral-200 keep-white">{opt.label}</span>
+                      <span class="text-sm text-neutral-200 keep-white">{opt.label}</span>
                     </label>
                   );
                 })}
@@ -393,7 +393,7 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
               {step.options.map((opt, optIdx) => (
                 <label class="border border-neutral-800 rounded-xl p-3 sm:p-3.5 flex items-center gap-3 cursor-pointer hover:border-amber-500/50 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-500/10 bg-neutral-900/40 transition-colors">
                   <input type="radio" name="required_service" value={opt.value} required={optIdx === 0} class="accent-amber-500 w-5 h-5 flex-shrink-0" />
-                  <span class="text-sm sm:text-base text-neutral-200 keep-white">{opt.label}</span>
+                  <span class="text-sm text-neutral-200 keep-white">{opt.label}</span>
                 </label>
               ))}
             </div>
@@ -438,7 +438,7 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
                 <div class="cf-turnstile scale-90 origin-left" data-theme="dark" data-sitekey={step.turnstileSiteKey}></div>
               )}
 
-              <button type="submit" class="inline-flex items-center justify-center bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold px-6 py-3 sm:px-8 sm:py-3.5 rounded-xl text-sm sm:text-base transition-colors shadow-xl shadow-amber-500/20 cursor-pointer">
+              <button type="submit" class="inline-flex items-center justify-center bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl text-sm transition-colors shadow-xl shadow-amber-500/20 cursor-pointer">
                 {step.submitButtonLabel}
               </button>
             </div>
@@ -459,10 +459,10 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
             Step 01 / 0{formSteps.length}
           </span>
           <div class="flex gap-3">
-            <button type="button" id="prevBtn" class="bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white px-4 py-3 rounded-xl opacity-50 cursor-not-allowed transition-all text-sm sm:text-base">
+            <button type="button" id="prevBtn" class="bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white px-4 py-3 rounded-xl opacity-50 cursor-not-allowed transition-all text-sm">
               ← Back
             </button>
-            <button type="button" id="nextBtn" class="bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold px-6 py-3 rounded-xl transition-all text-sm sm:text-base cursor-pointer shadow-lg shadow-amber-500/15">
+            <button type="button" id="nextBtn" class="bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold px-6 py-3 rounded-xl transition-all text-sm cursor-pointer shadow-lg shadow-amber-500/15">
               Next →
             </button>
           </div>

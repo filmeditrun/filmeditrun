@@ -77,9 +77,11 @@ const cardSolid = service.cardSolidColor || service.heroSolidColor || "#0a0a0c";
 
 const cardTint = service.cardGradientColor1?.trim() || "";
 const cardEdge = service.cardGradientColor2?.trim() || "";
+const cardBg = service.cardSolidColor?.trim() || "";
 const techGridVars = [
   cardTint ? `--tg-custom-tint: ${cardTint};` : "",
   cardEdge ? `--tg-custom-edge: ${cardEdge};` : "",
+  cardBg ? `--tg-custom-bg: ${cardBg};` : "",
 ]
   .filter(Boolean)
   .join(" ");
@@ -176,11 +178,11 @@ const HeadingTag = headingLevel;
   )}
 
   <!-- Figcaption content inside card -->
-  <figcaption class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-end pointer-events-none z-20">
+  <figcaption class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-center items-center text-center pointer-events-none z-20">
     <div class="transform transition-transform duration-300 group-hover:-translate-y-1">
       {isCardLight ? (
         <>
-          <HeadingTag class="text-xl sm:text-2xl font-bold text-[#09090b] tracking-tight mb-4 leading-tight">
+          <HeadingTag class="text-xl sm:text-2xl font-medium text-[#09090b] tracking-tight mb-4 leading-tight">
             {service.title}
           </HeadingTag>
           <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider font-bold text-[#374151] group-hover:text-amber-600 transition-colors">
@@ -190,7 +192,7 @@ const HeadingTag = headingLevel;
         </>
       ) : (
         <>
-          <HeadingTag class="text-xl sm:text-2xl font-bold text-white keep-white tracking-tight mb-4 leading-tight drop-shadow-sm">
+          <HeadingTag class="text-xl sm:text-2xl font-medium text-white keep-white tracking-tight mb-4 leading-tight drop-shadow-sm">
             {service.title}
           </HeadingTag>
           <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider font-bold text-white/85 group-hover:text-amber-400 transition-colors keep-white">

@@ -716,6 +716,7 @@ type Service implements Node & Document {
   cardDisplayAs: String
   cardGradientColor1: String
   cardGradientColor2: String
+  cardSolidColor: String
   cardImage: String
   cardVideoPath: String
   heroTag: String!
@@ -756,6 +757,7 @@ input ServiceFilter {
   cardDisplayAs: StringFilter
   cardGradientColor1: StringFilter
   cardGradientColor2: StringFilter
+  cardSolidColor: StringFilter
   cardImage: ImageFilter
   cardVideoPath: StringFilter
   heroTag: StringFilter
@@ -1739,6 +1741,7 @@ input ServiceMutation {
   cardDisplayAs: String
   cardGradientColor1: String
   cardGradientColor2: String
+  cardSolidColor: String
   cardImage: String
   cardVideoPath: String
   heroTag: String

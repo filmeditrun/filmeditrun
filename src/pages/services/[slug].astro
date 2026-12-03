@@ -335,7 +335,7 @@ const breakdownImage = service.breakdownImage || (service as any).imagePath || s
         <div>
           <a
             href="/contact"
-            class="inline-flex items-center justify-center bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold px-6 py-3 sm:px-8 sm:py-3.5 rounded-xl text-sm sm:text-base transition-all shadow-xl shadow-amber-500/20 hover:scale-[1.02] text-center"
+            class="inline-flex items-center justify-center bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl text-sm transition-all shadow-xl shadow-amber-500/20 hover:scale-[1.02] text-center"
           >
             Start a Project Brief &rarr;
           </a>
@@ -359,7 +359,7 @@ const breakdownImage = service.breakdownImage || (service as any).imagePath || s
             {service.heroTag || service.tag || "Production Scope"}
           </span>
           <h2 
-            class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-[1.12]"
+            class="text-xl sm:text-2xl lg:text-3xl font-semibold text-white tracking-tight leading-[1.12]"
             set:html={parseHeadingWithLine(service.breakdownHeading || "Engineered for Precision & Impact.")}
           />
           <p class="text-neutral-300 text-base sm:text-lg leading-relaxed font-light">
@@ -401,10 +401,10 @@ const breakdownImage = service.breakdownImage || (service as any).imagePath || s
                 idx === 1 ? "md:px-10 lg:px-12" : "",
                 idx === 2 ? "md:pl-10 lg:pl-12 md:pr-0" : "",
               ]}>
-                <h3 class="deliverables-item-title text-xl sm:text-2xl font-bold tracking-tight leading-snug transition-colors duration-300">
+                <h3 class="deliverables-item-title text-xl sm:text-2xl font-medium tracking-tight leading-snug transition-colors duration-300">
                   {item.title}
                 </h3>
-                <p class="deliverables-item-desc text-sm sm:text-base leading-relaxed font-light transition-colors duration-300">
+                <p class="deliverables-item-desc text-sm leading-relaxed font-light transition-colors duration-300">
                   {item.description}
                 </p>
 

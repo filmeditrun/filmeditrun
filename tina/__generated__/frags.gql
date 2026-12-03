@@ -236,6 +236,7 @@ fragment ServiceParts on Service {
   cardDisplayAs
   cardGradientColor1
   cardGradientColor2
+  cardSolidColor
   cardImage
   cardVideoPath
   heroTag

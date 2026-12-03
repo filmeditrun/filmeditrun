@@ -183,7 +183,7 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
           <button 
             type="button"
             data-open-dialog={`dialog-modal-${featuredProject.id}`}
-            class="hero-reel-btn group inline-flex items-center justify-center gap-2.5 px-6 py-3 sm:px-8 sm:py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold text-sm sm:text-base hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-amber-500/20 cursor-pointer outline-none"
+            class="hero-reel-btn group inline-flex items-center justify-center gap-2.5 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-neutral-950 font-bold text-sm hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-amber-500/20 cursor-pointer outline-none"
             aria-label="Watch Featured Showreel"
           >
             <!-- Play Icon -->
@@ -196,7 +196,7 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
           {showArchive && (
             <a 
               href="#archive"
-              class="inline-flex items-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-xl bg-white/5 border border-line hover:border-amber-500/40 hover:bg-white/10 text-sm sm:text-base font-medium text-white transition-all text-center"
+              class="inline-flex items-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-xl bg-white/5 border border-line hover:border-amber-500/40 hover:bg-white/10 text-sm font-medium text-white transition-all text-center"
             >
               <span>{workPage.scrollIndicatorText || "Browse Selected Films ↓"}</span>
             </a>
@@ -219,7 +219,7 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
             {workPage.archiveTag}
           </span>
         </div>
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white" set:html={parseSectionHeading(workPage.archiveHeading)} />
+        <h2 class="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight text-white" set:html={parseSectionHeading(workPage.archiveHeading)} />
       </div>
 
       <!-- 1. Pure CSS Category Filter Radio Inputs (Zero-JS) -->
@@ -315,7 +315,7 @@ const { isVisible: isHeroOverlayVisible, style: heroOverlayStyle } = getHeroOver
                       {project.client}
                     </span>
                   )}
-                  <h3 class="text-xl sm:text-2xl lg:text-3xl font-black text-white keep-white tracking-tight leading-snug drop-shadow-md">
+                  <h3 class="text-xl sm:text-2xl font-medium text-white keep-white tracking-tight leading-snug drop-shadow-md">
                     {project.title}
                   </h3>
                 </div>
