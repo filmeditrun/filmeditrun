@@ -463,7 +463,7 @@ body::before {
 .tech-grid-surface {
   --tg-tint: var(--tg-custom-tint, #1e3a6e);
   --tg-bg: var(--tg-custom-bg, #000000);
-  --tg-center: color-mix(in oklab, var(--tg-tint) 65%, var(--tg-bg));
+  --tg-center: color-mix(in oklab, var(--tg-tint) 60%, var(--tg-bg));
   background-color: var(--tg-bg);
   background-image:
     radial-gradient(ellipse 74% 68% at 50% 44%, transparent 8%, color-mix(in oklab, var(--tg-bg) 72%, transparent) 66%, var(--tg-bg) 100%),
@@ -505,7 +505,7 @@ body::before {
 :is(html[data-theme="supernova"], html:has(#theme-choice-supernova:checked)) .tech-grid-surface {
   --tg-tint: color-mix(in oklab, var(--tg-custom-tint, #1e3a6e) 52%, var(--supernovaAccent, #9013FE));
   --tg-bg: var(--tg-custom-bg, #030108);
-  --tg-center: color-mix(in oklab, var(--tg-tint) 65%, var(--tg-bg));
+  --tg-center: color-mix(in oklab, var(--tg-tint) 60%, var(--tg-bg));
   background-color: var(--tg-bg) !important;
   background-image:
     radial-gradient(ellipse 74% 68% at 50% 44%, transparent 8%, color-mix(in oklab, var(--tg-bg) 74%, transparent) 66%, var(--tg-bg) 100%),
