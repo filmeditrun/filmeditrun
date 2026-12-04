@@ -300,6 +300,7 @@ fragment AboutPageParts on AboutPage {
   heroBackgroundType
   heroVideoPath
   heroImagePath
+  heroImagePosition
   heroGradientDirection
   heroGradientColor1
   heroGradientColor2

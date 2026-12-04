@@ -2227,6 +2227,7 @@ export default defineConfig({
               { label: "Tech Grid (Blueprint Grid & Colour Wash)", value: "gradient" },
               { label: "Static Photograph / Image", value: "image" },
               { label: "Video Loop", value: "video" },
+              { label: "Solid Background Color", value: "solid" },
             ],
           },
           {
@@ -2306,6 +2307,8 @@ export default defineConfig({
               { label: "Video Loop", value: "video" },
               { label: "Static Photograph / Image", value: "image" },
               { label: "Tech Grid (Blueprint Grid & Colour Wash)", value: "tech-grid" },
+              { label: "Duo-Tone Gradient Background", value: "gradient" },
+              { label: "Solid Background Color", value: "solid" },
             ],
           },
           {
@@ -2725,6 +2728,17 @@ export default defineConfig({
             name: "heroImagePath",
             label: "Hero Background Photo / Image (When Image selected)",
             description: "High-resolution photo for the hero backdrop",
+          },
+          {
+            type: "string",
+            name: "heroImagePosition",
+            label: "Hero Image Position",
+            options: [
+              { label: "Center (Default)", value: "center" },
+              { label: "Top", value: "top" },
+              { label: "Bottom", value: "bottom" },
+            ],
+            ui: { defaultValue: "center" },
           },
           {
             type: "string",

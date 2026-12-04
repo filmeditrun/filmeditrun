@@ -316,6 +316,7 @@ export const AboutPagePartsFragmentDoc = gql`
   heroBackgroundType
   heroVideoPath
   heroImagePath
+  heroImagePosition
   heroGradientDirection
   heroGradientColor1
   heroGradientColor2

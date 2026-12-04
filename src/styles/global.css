@@ -527,6 +527,27 @@ body::before {
   box-shadow: none !important;
 }
 
+/* High-Key Light: Tech Grid service cards flip to crisp light architectural cards */
+:is(html[data-theme="high-key"], html:has(#theme-choice-high-key:checked)) .tech-grid-card {
+  background-color: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+:is(html[data-theme="high-key"], html:has(#theme-choice-high-key:checked)) .tech-grid-card .tech-grid-surface {
+  background-color: #ffffff !important;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+    radial-gradient(ellipse 82% 74% at 50% 44%, rgba(225, 29, 72, 0.05) 0%, rgba(15, 23, 42, 0.02) 60%, transparent 100%) !important;
+  background-size: 24px 24px, 24px 24px, 100% 100% !important;
+  box-shadow: none !important;
+}
+:is(html[data-theme="high-key"], html:has(#theme-choice-high-key:checked)) .tech-grid-card h2,
+:is(html[data-theme="high-key"], html:has(#theme-choice-high-key:checked)) .tech-grid-card h3,
+:is(html[data-theme="high-key"], html:has(#theme-choice-high-key:checked)) .tech-grid-card .keep-white {
+  color: #09090b !important;
+  text-shadow: none !important;
+}
+
 @media (forced-colors: active) {
   .tech-grid-edge {
     background-image: none;

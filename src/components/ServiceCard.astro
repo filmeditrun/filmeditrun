@@ -10,6 +10,7 @@ export interface ServiceCardData {
   // Bento Card Visuals
   cardDisplayAs?: "image" | "video" | "gradient" | "tech-grid" | "solid" | string;
   cardImage?: string;
+  cardImagePosition?: string;
   cardVideoPath?: string;
   cardSolidColor?: string;
   cardGradientDirection?: string;
@@ -111,7 +112,7 @@ const HeadingTag = headingLevel;
 
 <a 
   href={linkHref} 
-  data-cinema-darkroom={!isCardLight ? true : undefined}
+  data-cinema-darkroom={!isCardLight && !cardIsTechGrid ? true : undefined}
   style={cardIsTechGrid && techGridVars ? techGridVars : undefined}
   class:list={[
     "group relative block aspect-[4/3] rounded-xl overflow-hidden shadow-2xl transition-all duration-300 border",
@@ -134,7 +135,10 @@ const HeadingTag = headingLevel;
       width="800"
       height="600"
       poster={cardImg}
-      class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+      class:list={[
+        "absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105",
+        service.cardImagePosition === "top" ? "object-top" : service.cardImagePosition === "bottom" ? "object-bottom" : "object-center"
+      ]}
     >
       <source src={cardVid} type="video/mp4" />
     </video>
@@ -159,7 +163,10 @@ const HeadingTag = headingLevel;
       alt={service.title} 
       loading="lazy" 
       decoding="async" 
-      class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+      class:list={[
+        "absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105",
+        service.cardImagePosition === "top" ? "object-top" : service.cardImagePosition === "bottom" ? "object-bottom" : "object-center"
+      ]}
     />
   )}
 

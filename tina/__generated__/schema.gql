@@ -877,6 +877,7 @@ type AboutPage implements Node & Document {
   heroBackgroundType: String
   heroVideoPath: String
   heroImagePath: String
+  heroImagePosition: String
   heroGradientDirection: String
   heroGradientColor1: String
   heroGradientColor2: String
@@ -926,6 +927,7 @@ input AboutPageFilter {
   heroBackgroundType: StringFilter
   heroVideoPath: StringFilter
   heroImagePath: ImageFilter
+  heroImagePosition: StringFilter
   heroGradientDirection: StringFilter
   heroGradientColor1: StringFilter
   heroGradientColor2: StringFilter
@@ -1808,6 +1810,7 @@ input AboutPageMutation {
   heroBackgroundType: String
   heroVideoPath: String
   heroImagePath: String
+  heroImagePosition: String
   heroGradientDirection: String
   heroGradientColor1: String
   heroGradientColor2: String
